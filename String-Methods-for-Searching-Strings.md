@@ -11,14 +11,14 @@ To search for the last occurrence of a character, use
 ```java
 int lastIndexOf(int ch)
 ```
-Here, ch is the character being sought.
+Here, _ch_ is the character being sought.
 
 To search for the first or last occurrence of a substring, use
 ```java
 int indexOf(String str)
 int lastIndexOf(String str)
 ```
-Here, str specifies the substring.
+Here, **str** specifies the substring.
 
 You can specify a starting point for the search using these forms:
 ```java
@@ -30,31 +30,23 @@ int lastIndexOf(String str, int startIndex)
 Here, startIndex specifies the index at which point the search begins. For indexOf( ), the search runs from startIndex to the end of the string. For lastIndexOf( ), the search runs from startIndex to zero.
 
 The following example shows how to use the various index methods to search inside of a String:
+```java
 // Demonstrate indexOf() and lastIndexOf().
 class indexOfDemo {
-public static void main(String args[]) {
-String s = "Now is the time for all good men " +
-"to come to the aid of their country.";
-System.out.println(s);
-System.out.println("indexOf(t) = " +
-s.indexOf('t'));
-System.out.println("lastIndexOf(t) = " +
-s.lastIndexOf('t'));
-System.out.println("indexOf(the) = " +
-s.indexOf("the"));
-System.out.println("lastIndexOf(the) = " +
-s.lastIndexOf("the"));
-System.out.println("indexOf(t, 10) = " +
-s.indexOf('t', 10));
-System.out.println("lastIndexOf(t, 60) = " +
-s.lastIndexOf('t', 60));
-System.out.println("indexOf(the, 10) = " +
-s.indexOf("the", 10));
-System.out.println("lastIndexOf(the, 60) = " +
-s.lastIndexOf("the", 60));
+	public static void main(String args[]) {
+		String s = "Now is the time for all good men " + "to come to the aid of their country.";
+		System.out.println(s);
+		System.out.println("indexOf(t) = " + s.indexOf('t'));
+		System.out.println("lastIndexOf(t) = " + s.lastIndexOf('t'));
+		System.out.println("indexOf(the) = " + s.indexOf("the"));
+		System.out.println("lastIndexOf(the) = " + s.lastIndexOf("the"));
+		System.out.println("indexOf(t, 10) = " + s.indexOf('t', 10));
+		System.out.println("lastIndexOf(t, 60) = " + s.lastIndexOf('t', 60));
+		System.out.println("indexOf(the, 10) = " + s.indexOf("the", 10));
+		System.out.println("lastIndexOf(the, 60) = " + s.lastIndexOf("the", 60));
+	}
 }
-}
-
+```
 Here is the output of this program:
 ```
 Now is the time for all good men to come to the aid of their country.
