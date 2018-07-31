@@ -284,7 +284,7 @@ Here, str is the String being compared with the invoking String. The result of t
 * Greater than zero The invoking string is greater than str.
 * Zero The two strings are equal.
 Example 1: Here is a sample program that sorts an array of strings. The program uses _compareTo( )_ to determine sort ordering for a bubble sort:
-```
+```java
 // A bubble sort for Strings.
 public class CompareToSecondExample {
 	static String arr[] = { "Now", "is", "the", "time", 
@@ -537,5 +537,630 @@ Output:
 ```
 Strings are equal :: true
 ```
+### getBytes()
+There are four versions of getBytes() methods. There is an alternative to getChars( ) that stores the characters in an array of bytes. 
+byte[]	getBytes() - Encodes this String into a sequence of bytes using the platform's default charset, storing the result into a new byte array.
 
+byte[]	getBytes(Charset charset) - Encodes this String into a sequence of bytes using the given charset, storing the result into a new byte array.
 
+void getBytes(int srcBegin, int srcEnd, byte[] dst, int dstBegin) - Deprecated. 
+
+byte[]	getBytes(String charsetName) - Encodes this String into a sequence of bytes using the named charset, storing the result into a new byte array.
+
+Let's write an examples to demonstrate all the getBytes() methods.
+
+```java
+public class GetBytesExamples {
+	public static void main(String[] args) throws UnsupportedEncodingException {
+		String str = "javaguides";
+
+		// Encodes this String into a sequence of bytes using the platform's
+		// default charset, storing the result into a new byte array.
+		byte[] bs = str.getBytes();
+		for (byte b : bs) {
+			System.out.println(b);
+		}
+
+		// Encodes this String into a sequence of bytes using the given charset,
+		// storing the result into a new byte array.
+		byte[] bs1 = str.getBytes(Charset.forName("UTF-8"));
+		for (byte b : bs1) {
+			System.out.println(b);
+		}
+
+		
+		// Encodes this String into a sequence of bytes using the given charset,
+		// storing the result into a new byte array.
+		byte[] bs2 = str.getBytes("UTF-8");
+		for (byte b : bs2) {
+			System.out.println(b);
+		}
+
+		byte[] dest = new byte[str.length()];
+		str.getBytes(0, str.length(), dest, 0);
+		for (byte b : dest) {
+			System.out.println(b);
+		}
+		
+	}
+}
+```
+### getChars(int srcBegin, int srcEnd, char[] dst, int dstBegin)
+If you need to extract more than one character at a time, you can use the _getChars( )_  method. It has this general form: 
+
+```java
+void getChars(int sourceStart, int sourceEnd, char target[ ], int targetStart)
+```
+Here, sourceStart specifies the index of the beginning of the substring, and sourceEnd specifies an index that is one past the end of the desired substring. Thus, the substring contains the characters from sourceStart through sourceEnd–1. The array that will receive the characters is specified by target. The index within target at which the substring will be copied is passed in targetStart. Care must be taken to assure that the target array is large enough to hold the number of characters in the specified substring.
+
+The following program demonstrates getChars( ):
+```java
+class getCharsDemo {
+	public static void main(String args[]) {
+		String s = "This is a demo of the getChars method.";
+		int start = 10;
+		int end = 14;
+		char buf[] = new char[end - start];
+		s.getChars(start, end, buf, 0);
+		System.out.println(buf);
+	}
+}
+```
+Here is the output of this program:
+```
+demo
+```
+### hashCode()
+Returns a hash code for this string. The hash code for a String object is computed as 
+```java
+ s[0]*31^(n-1) + s[1]*31^(n-2) + ... + s[n-1]
+``` 
+using int arithmetic, where s[i] is the ith character of the string, n is the length of the string, and ^ indicates exponentiation. (The hash value of the empty string is zero.)
+
+Example:
+```java
+public class HashcodeExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		int hashcode = str.hashCode();
+		System.out.println("hashcode of " + str + " is :: " + hashcode);
+	}
+}
+```
+Output:
+```
+hashcode of javaguides is :: -138203751
+```
+### indexOf()
+
+There are 4 types of indexOf method in java. The signature of indexOf methods are given below:
+
+* indexOf(int ch) - Returns the index within this string of the first occurrence of the specified character.
+* indexOf(int ch, int fromIndex) - Returns the index within this string of the first occurrence of the specified character, starting the search at the specified index.
+* indexOf(String str) - Returns the index within this string of the first occurrence of the specified substring.
+* indexOf(String str, int fromIndex) - Returns the index within this string of the first occurrence of the specified substring, starting at the specified index.
+
+Example: This program demonstrate the example of all the 4 _indexOf()_ methods.
+```java
+public class IndexOfExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		
+		// method 1
+		int index = str.indexOf("java");
+		System.out.println(index);
+		
+		// Remember index starts with 0 so count from 0
+		System.out.println("index of guides :: " + str.indexOf("guides"));
+		
+		System.out.println(" index of des :: " + str.indexOf("des"));
+		
+		// method 2
+		System.out.println(str.indexOf('s'));
+		
+		// method 3
+		System.out.println(str.indexOf('g', 0));
+		
+		// method 4
+		System.out.println(str.indexOf("guides", 3));
+	}
+}
+```
+Output:
+```
+0
+index of guides :: 4
+ index of des :: 7
+9
+4
+4
+```
+### intern()
+Returns a canonical representation for the string object. 
+
+A pool of strings, initially empty, is maintained privately by the class String. 
+
+Example:
+```java
+public class InternExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		String newStr = new String("javaguides");
+		System.out.println(newStr.intern().equals(str));
+		System.out.println(newStr.equals(str));
+		newStr.intern();
+		str.intern();
+	}
+}
+```
+Output:
+```
+true
+true
+```
+### lastIndexOf() methods
+There are 4 types of lastIndexOf method in java. The signature of lastIndexOf methods are given below:
+* lastIndexOf(int ch) - Returns the index within this string of the last occurrence of the specified character.
+* lastIndexOf(int ch, int fromIndex) - Returns the index within this string of the last occurrence of the specified character, searching backward starting at the specified index.
+* lastIndexOf(String str) - Returns the index within this string of the last occurrence of the specified substring.
+* lastIndexOf(String str, int fromIndex) - Returns the index within this string of the last occurrence of the specified substring, searching backward starting at the specified index.
+
+The main usage of lastIndexOf( ) - Searches for the last occurrence of a character or substring.
+
+Example: This program demonstrate the usage of all 4 lastIndexOf() methods.
+```java
+public class LastIndexOfExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		
+		// method1
+		int lastIndexOf = str.lastIndexOf('s');
+		System.out.println(" last index of given character 's' in' "
+				+ " "+ str+"' ::  " + lastIndexOf);
+		
+		// method 2
+		lastIndexOf = str.lastIndexOf("guides");
+		System.out.println(" last index of given string 'guides' in' "
+				+ " "+ str+"' ::  " + lastIndexOf);
+		
+		// method 3
+		lastIndexOf = str.lastIndexOf("guides", 4);
+		System.out.println(" last index of guides in given  string "
+				+ " "+ str+" and from index  " + lastIndexOf);
+		
+		// method 4
+		lastIndexOf = str.lastIndexOf('g', str.length());
+		System.out.println(" last index of given char ::  " + lastIndexOf);
+		
+	}
+}
+```
+Output:
+```
+ last index of given character 's' in'  javaguides' ::  9
+ last index of given string 'guides' in'  javaguides' ::  4
+ last index of guides in given  string  javaguides and from index  4
+ last index of given char ::  4
+```
+### length( )
+The length of a string is the number of characters that it contains. To obtain this value, call the length( ) method, shown here:
+```java
+int length( )
+```
+Example: Example to print the length of string "Java Guides".
+```java
+public class LengthExample {
+	public static void main(String[] args) {
+		String str = new String("Java Guides");
+		int length = str.length();
+		System.out.println(" length of the string '" + str + "' is :: " + length);
+	}
+}
+```
+Output:
+```
+ length of the string 'Java Guides' is :: 11
+```
+### regionMatches() methods
+There are two types of regionMatches() methods.
+
+* regionMatches(boolean ignoreCase, int toffset, String other, int ooffset, int len) - Tests if two string regions are equal.
+* regionMatches(int toffset, String other, int ooffset, int len) - Tests if two string regions are equal.
+
+Example: Example to tests if two string regions are equal.
+```java
+public class RegionMatchesExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		String subStr = "guides";
+		boolean b = str.regionMatches(0, subStr, str.length(), str.length());
+		boolean b1 = str.regionMatches(true, 0, str, 0, str.length());
+		System.out.println(b);
+		System.out.println(b1);
+	}
+}
+
+```
+Output:
+```
+false
+true
+```
+### replace( ) methods
+
+The replace( ) method has two forms. The first replaces all occurrences of one character in the invoking string with another character. It has the following general form:
+```java
+String replace(char original, char replacement)
+```
+Here, original specifies the character to be replaced by the character specified by replacement.
+The resulting string is returned. For example,
+```java
+String s = "Hello".replace('l', 'w');
+```
+puts the string "Hewwo" into s.
+
+The second form of replace( ) replaces one character sequence with another. It has this general form:
+```java
+String replace(CharSequence original, CharSequence replacement)
+```
+Example: This is complete example to demonstrate the usage of replace() methods.
+```java
+public class ReplaceExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		String subStr = str.replace('a', 'b');
+		System.out.println("replace char 'a' with char 'b' from given string : " + subStr);
+		
+		subStr = str.replace("guides", "tutorials");
+		System.out.println("replace guides with tutorials from given string : " + subStr);
+		
+		subStr = str.replaceAll("[a-z]", "java");
+		System.out.println(subStr);
+		
+		subStr = str.replaceFirst("[a-z]", "java");
+		System.out.println(subStr);
+	}
+}
+```
+Output:
+```
+replace char 'a' with char 'b' from given string : jbvbguides
+replace guides with tutorials from given string : javatutorials
+javajavajavajavajavajavajavajavajavajava
+javaavaguides
+```
+### replaceAll(String regex, String replacement)
+Replaces each substring of this string that matches the given regular expression with the given replacement.
+
+Example: This is complete example to demonstrate the usage of replaceAll() methods.
+```java
+public class ReplaceExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		String subStr = str.replaceAll("[a-z]", "java");
+		System.out.println(subStr);
+	}
+}	
+```
+Output:
+```
+javajavajavajavajavajavajavajavajavajava
+```
+### replaceFirst(String regex, String replacement)
+Replaces the first substring of this string that matches the given regular expression with the given replacement.
+
+Example: This is complete example to demonstrate the usage of replaceFirst() methods.
+```java
+public class ReplaceExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		String subStr = str.replaceFirst("[a-z]", "java");
+		System.out.println(subStr);
+	}
+}	
+```
+Output:
+```
+javaavaguides
+```
+### split() methods
+
+There are two form of split() methods.
+split(String regex) Splits this string around matches of the given regular expression.
+split(String regex, int limit) - Splits this string around matches of the given regular expression.
+
+Example: This is complete example to demonstrate the usage of split() methods.
+```java
+public class SplitExample {
+	public static void main(String[] args) {
+		String str = "java,guides.net";
+		String[] strArray = str.split(",");
+		for (int i = 0; i < strArray.length; i++) {
+			System.out.println(strArray[i]);
+		}
+		
+		strArray = str.split(",", 0);
+		for (int i = 0; i < strArray.length; i++) {
+			System.out.println(strArray[i]);
+		}
+	}
+}
+```
+Output:
+```
+java
+guides.net
+java
+guides.net
+```
+startsWith() methods
+There are two forms of startsWith() methods.
+
+* startsWith(String prefix) - Tests if this string starts with the specified prefix.
+* boolean	startsWith(String prefix, int toffset) - Tests if the substring of this string beginning at the specified index starts with the specified prefix.
+
+The startsWith( ) method determines whether a given String begins with a specified string.
+
+Example: This is complete example to demonstrate the usage of startsWith() methods.
+```java
+public class StartsWithExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		boolean startWith = str.startsWith("ja");
+		System.out.println("startWith :: " +startWith);
+		
+		// Remember index starts from 0
+		boolean startWithOffset = str.startsWith("guides", 4);
+		System.out.println("startWithOffset :: " + startWithOffset);
+	}
+}
+```
+Output:
+```
+startWith :: true
+startWithOffset :: true
+```
+### subSequence(int beginIndex, int endIndex)
+
+Returns a character sequence that is a subsequence of this sequence.
+
+An invocation of this method of the form 
+```java
+ str.subSequence(begin, end)
+```
+behaves in exactly the same way as the invocation 
+```java
+ str.substring(begin, end)
+```
+Example:  This is complete example to demonstrate the usage of subSequence() method.
+```java
+public class SubSequenceExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		CharSequence subStr = str.subSequence(0, str.length());
+		System.out.println("Returns a character sequence that "
+				+ " is a subsequence of this sequence : " + subStr);
+	}
+}
+```
+Output:
+```
+Returns a character sequence that  is a subsequence of this sequence : javaguides
+```
+### substring() methods
+There are two forms of substring() methods.
+
+String	substring(int beginIndex) - Returns a string that is a substring of this string.
+String	substring(int beginIndex, int endIndex) - Returns a string that is a substring of this string.
+
+These methods throws _IndexOutOfBoundsException_- if beginIndex is negative or larger than the length of this String object.
+
+Example: This is complete example to demonstrate the usage of both substring() methods.
+```java
+public class SubStringExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		
+		// substring from start to end
+		String subStr = str.substring(0, str.length());
+		System.out.println("substring from 0 to length of the string : " + subStr);
+		
+		subStr = str.substring(4);
+		System.out.println("Sub string starts from index 4 : " + subStr);
+		
+		// Remember index starts from 0
+		System.out.println(str.substring(1));
+		
+		System.out.println("unhappy".substring(2));
+		System.out.println("Harbison".substring(3));
+		System.out.println("emptiness".substring(8));
+	}
+}
+```
+Output:
+```
+substring from 0 to length of the string : javaguides
+Sub string starts from index 4 : guides
+avaguides
+happy
+bison
+s
+
+```
+
+### char[] java.lang.String.toCharArray()
+
+Converts this string to a new character array.
+
+Example: This is complete example to demonstrate the usage of toCharArray() method.
+```java
+public class ToCharArrayExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		char[] characters = str.toCharArray();
+		for (char c : characters) {
+			System.out.println(c);
+		}
+		
+	}
+}
+```
+Ouput:
+```
+j
+a
+v
+a
+g
+u
+i
+d
+e
+s
+```
+
+### toLowerCase() methods
+There are two forms of toLowerCase() methods.
+* toLowerCase() - Converts all of the characters in this String to lower case using the rules of the default locale.
+* String	toLowerCase(Locale locale) - Converts all of the characters in this String to lower case using the rules of the given Locale.
+
+Example: This is complete example to demonstrate the usage of both toLowerCase() methods.
+```java
+public class ToLowerCaseExample {
+	public static void main(String[] args) {
+		String str = "JAVAGUIDES";
+		String subStr = str.toLowerCase();
+		System.out.println(subStr);
+		
+		subStr = str.toLowerCase(Locale.ENGLISH);
+		System.out.println(subStr);
+	}
+}
+```
+Output:
+```
+javaguides
+javaguides
+```
+### String java.lang.String.toString()
+This object (which is already a string!) is itself returned.
+Example:
+```java
+public class ToStringExample {
+
+	public static void main(String[] args) {
+		String str = "javaguides";
+		System.out.println(str.toString());
+	}
+	
+}
+```
+Output:
+```
+javaguides
+```
+### toUpperCase() methods
+There are two forms of toUpperCase() methods.
+* toUpperCase()  - Converts all of the characters in this String to upper case using the rules of the default locale.
+* String	toUpperCase(Locale locale) - Converts all of the characters in this String to upper case using the rules of the given Locale.
+
+Example: This is complete example to demonstrate the usage of both toUpperCase() methods.
+```java
+public class ToUpperCaseExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		String subStr = str.toUpperCase();
+		System.out.println(subStr);
+		
+		subStr = str.toUpperCase(Locale.ENGLISH);
+		System.out.println(subStr);
+	}
+}
+```
+Output:
+```
+JAVAGUIDES
+JAVAGUIDES
+```
+
+### String java.lang.String.trim()
+
+Returns a string whose value is this string, with any leading and trailing whitespace removed.
+
+Example: This is complete example to demonstrate the usage of trim() method.
+```java
+public class TrimExample {
+	public static void main(String[] args) {
+		String str = "javaguides ";
+		String subStr = str.trim();
+		System.out.println("trim the space from given string : " + subStr);
+	}
+}
+```
+Output:
+```
+trim the space from given string : javaguides
+```
+
+### valueOf( )
+The valueOf( ) method converts data from its internal format into a human-readable form. 
+
+The java string valueOf() method converts different types of values into string. By the help of string valueOf() method, you can convert int to string, long to string, boolean to string, character to string, float to string, double to string, object to string and char array to string.
+
+Here are a few of its forms and the signature or syntax of string valueOf() method is given below:
+```java
+public static String valueOf(boolean b)  
+public static String valueOf(char c)  
+public static String valueOf(char[] c)  
+public static String valueOf(int i)  
+public static String valueOf(long l)  
+public static String valueOf(float f)  
+public static String valueOf(double d)  
+public static String valueOf(Object o)  
+```
+Example: Let's see an example where we are converting all primitives and objects into strings.
+```java
+public class StringValueOfExample5 {  
+    public static void main(String[] args) {  
+        boolean b1=true;  
+        byte b2=11;    
+        short sh = 12;  
+        int i = 13;  
+        long l = 14L;  
+        float f = 15.5f;  
+        double d = 16.5d;  
+        char chr[]={'j','a','v','a'};  
+        StringValueOfExample5 obj=new StringValueOfExample5();  
+        String s1 = String.valueOf(b1);    
+        String s2 = String.valueOf(b2);    
+        String s3 = String.valueOf(sh);    
+        String s4 = String.valueOf(i);    
+        String s5 = String.valueOf(l);    
+        String s6 = String.valueOf(f);    
+        String s7 = String.valueOf(d);    
+        String s8 = String.valueOf(chr);    
+        String s9 = String.valueOf(obj);    
+        System.out.println(s1);  
+        System.out.println(s2);  
+        System.out.println(s3);  
+        System.out.println(s4);  
+        System.out.println(s5);  
+        System.out.println(s6);  
+        System.out.println(s7);  
+        System.out.println(s8);  
+        System.out.println(s9);  
+    }  
+}
+```
+Output:
+```
+true
+11
+12
+13
+14
+15.5
+16.5
+java
+StringValueOfExample5@2a139a55
+```
