@@ -96,3 +96,117 @@ that you probably expected. Here’s why. Operator precedence causes the concate
 String s = "four: " + (2 + 2);
 ```
 Now s contains the string "four: 4".
+
+## String Conversion and toString( )
+When Java converts data into its string representation during concatenation, it does so by calling one of the overloaded versions of the string conversion method valueOf( ) defined by String. 
+
+_valueOf( )_ is overloaded for all the primitive types and for type Object. For the primitive types, valueOf( ) returns a string that contains the human-readable equivalent of the value with which it is called. For objects, valueOf( ) calls the toString( ) method on the object.
+
+Let's understand the usage of valueOf() and toString() methods with examples.
+### _valueOf( )_
+
+The valueOf( ) method converts data from its internal format into a human-readable form. 
+
+The java string valueOf() method converts different types of values into string. By the help of string valueOf() method, you can convert int to string, long to string, boolean to string, character to string, float to string, double to string, object to string and char array to string.
+
+Here are a few of its forms and the signature or syntax of string valueOf() method is given below:
+```java
+public static String valueOf(boolean b)  
+public static String valueOf(char c)  
+public static String valueOf(char[] c)  
+public static String valueOf(int i)  
+public static String valueOf(long l)  
+public static String valueOf(float f)  
+public static String valueOf(double d)  
+public static String valueOf(Object o)  
+```
+Example: Let's see an example where we are converting all primitives and objects into strings.
+```java
+public class StringValueOfExample5 {  
+    public static void main(String[] args) {  
+        boolean b1=true;  
+        byte b2=11;    
+        short sh = 12;  
+        int i = 13;  
+        long l = 14L;  
+        float f = 15.5f;  
+        double d = 16.5d;  
+        char chr[]={'j','a','v','a'};  
+        StringValueOfExample5 obj=new StringValueOfExample5();  
+        String s1 = String.valueOf(b1);    
+        String s2 = String.valueOf(b2);    
+        String s3 = String.valueOf(sh);    
+        String s4 = String.valueOf(i);    
+        String s5 = String.valueOf(l);    
+        String s6 = String.valueOf(f);    
+        String s7 = String.valueOf(d);    
+        String s8 = String.valueOf(chr);    
+        String s9 = String.valueOf(obj);    
+        System.out.println(s1);  
+        System.out.println(s2);  
+        System.out.println(s3);  
+        System.out.println(s4);  
+        System.out.println(s5);  
+        System.out.println(s6);  
+        System.out.println(s7);  
+        System.out.println(s8);  
+        System.out.println(s9);  
+    }  
+}
+```
+Output:
+```
+true
+11
+12
+13
+14
+15.5
+16.5
+java
+StringValueOfExample5@2a139a55
+```
+
+### _toString()_
+let’s examine the toString( ) method, because it is the means by which you can determine the string representation for objects of classes that you create.
+
+Every class implements toString( ) because it is defined by Object. However, the default implementation of toString( ) is seldom sufficient. For most important classes that you create, you will want to override toString( ) and provide your own string representations. 
+
+Fortunately, this is easy to do. The toString( ) method has this general form:
+```java
+String toString( )
+```
+To implement toString( ), simply return a String object that contains the human-readable string that appropriately describes an object of your class.
+For example, they can be used in print( ) and println( ) statements and in concatenation expressions. The following program demonstrates this by overriding toString( ) for the Box class:
+```java
+class Box {
+	double width;
+	double height;
+	double depth;
+
+	Box(double w, double h, double d) {
+		width = w;
+		height = h;
+		depth = d;
+	}
+
+	public String toString() {
+		return "Dimensions are " + width + " by " + depth + " by " + height + ".";
+	}
+}
+
+class toStringDemo {
+	public static void main(String args[]) {
+		Box b = new Box(10, 12, 14);
+		String s = "Box b: " + b; // concatenate Box object
+		System.out.println(b); // convert Box to string
+		System.out.println(s);
+	}
+}
+```
+The output of this program is shown here:
+```
+Dimensions are 10.0 by 14.0 by 12.0
+Box b: Dimensions are 10.0 by 14.0 by 12.0
+```
+As you can see, Box’s toString( ) method is automatically invoked when a Box object is used in a concatenation expression or in a call to println( ).
