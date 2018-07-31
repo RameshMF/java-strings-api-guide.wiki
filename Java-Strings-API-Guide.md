@@ -162,3 +162,263 @@ Output:
 JavaGuides
 JavaGuides
 ```
+## String Methods
+### charAt(int index)
+To extract a single character from a _String_, you can refer directly to an individual character via the _charAt( )_ method.
+
+**Example 1:** Returns the char value at the specified index of this string. The first char value is at index 0.
+```java
+String str = "Welcome to string handling guide";
+char ch1 = str.charAt(0);
+char ch2 = str.charAt(5);
+char ch3 = str.charAt(11);
+char ch4 = str.charAt(20);
+System.out.println("Character at 0 index is: " + ch1);
+System.out.println("Character at 5th index is: " + ch2);
+System.out.println("Character at 11th index is: " + ch3);
+System.out.println("Character at 20th index is: " + ch4);
+```
+Output:
+```
+Character at 0 index is: W
+Character at 5th index is: m
+Character at 11th index is: s
+Character at 20th index is: n
+```
+**Example 2:** Throws _IndexOutOfBoundsException_ - if the index argument is negative or not less than the length of this string.
+```java
+String str = "Java Guides";
+char ch1 = str.charAt(str.length() + 1);
+System.out.println("character :: " + ch1);
+```
+Output:
+```
+Exception in thread "main" java.lang.StringIndexOutOfBoundsException: String index out of range: 12
+	at java.lang.String.charAt(String.java:658)
+	at com.javaguides.strings.methods.ChatAtExample.charAtExample2(ChatAtExample.java:26)
+	at com.javaguides.strings.methods.ChatAtExample.main(ChatAtExample.java:6)
+```
+**Example 3:** How to get first and last character of the string
+```java
+String str = "Java Guides";
+int strLength = str.length();
+// Fetching first character
+System.out.println("Character at 0 index is: " + str.charAt(0));
+// The last Character is present at the string length-1 index
+System.out.println("Character at last index is: " + str.charAt(strLength - 1));
+```
+Output;
+```
+Character at 0 index is: J
+Character at last index is: s
+```
+### codePointAt(int index)
+This method returns the character (Unicode code point) at the specified index. The index refers to char values (Unicode code units) and ranges from 0 to length()- 1.
+
+This method throws the _IndexOutOfBoundsException_ - if the index argument is negative or not less than the length of this string.
+
+Example:
+```java
+public class CodePointAtExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		int unicode = str.codePointAt(0);
+		System.out.println("the character (Unicode code point) at the specified index is :: " + unicode);
+	}
+}
+```
+Output;
+```
+the character (Unicode code point) at the specified index is :: 106
+```
+### codePointBefore(int index)
+This method returns the character (Unicode code point) before the specified index. The index refers to char values (Unicode code units) and ranges from 1 to length. 
+
+This method throws the _IndexOutOfBoundsException_ - if the index argument is negative or not less than the length of this string.
+
+Example:
+```java
+public class CodePointBeforeExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		int unicode = str.codePointBefore(1);
+		System.out.println("the character (Unicode code point)"
+				+ "  at the before specified index is :: " + unicode);
+	}
+}
+```
+Output:
+```
+the character (Unicode code point) at the before specified index is :: 106
+```
+
+This method returns the number of Unicode code points in the specified text range of this String. The text range begins at the specified beginIndex and extends to the char at index endIndex - 1. 
+
+This method throws _IndexOutOfBoundsException_ - if the beginIndex is negative, or endIndex is larger than the length of this String, or beginIndex is larger than endIndex.
+
+Example:
+```java
+public class CodePointCountExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		System.out.println("length of the string :: " + str.length());
+		int unicode = str.codePointCount(0, str.length());
+		System.out.println("the character (Unicode code point) "
+				+ " at the specified index is :: " + unicode);
+	}
+}
+```
+Output:
+```
+length of the string :: 10
+the character (Unicode code point)  at the specified index is :: 10
+```
+### compareTo(String anotherString)
+Often, it is not enough to simply know whether two strings are identical. For sorting applications, you need to know which is less than, equal to, or greater than the next. A string is less than another if it comes before the other in dictionary order. A string is greater than another if it comes after the other in dictionary order. The method compareTo( ) serves
+this purpose. It is specified by the Comparable<T> interface, which String implements. It has this general form:
+```java
+int compareTo(String str)
+```
+Here, str is the String being compared with the invoking String. The result of the  comparison is returned as values meaning:
+* Less than zero The invoking string is less than str.
+* Greater than zero The invoking string is greater than str.
+* Zero The two strings are equal.
+Example 1: Here is a sample program that sorts an array of strings. The program uses _compareTo( )_ to determine sort ordering for a bubble sort:
+```
+// A bubble sort for Strings.
+public class CompareToSecondExample {
+	static String arr[] = { "Now", "is", "the", "time", 
+			"for", "all", "good", "men", "to", "come", "to", "the", "aid",
+			"of", "their", "country" };
+
+	public static void main(String args[]) {
+		for (int j = 0; j < arr.length; j++) {
+			for (int i = j + 1; i < arr.length; i++) {
+				if (arr[i].compareTo(arr[j]) < 0) {
+					String t = arr[j];
+					arr[j] = arr[i];
+					arr[i] = t;
+				}
+			}
+			System.out.println(arr[j]);
+		}
+	}
+}
+```
+The output of this program is the list of words:
+```
+Now
+aid
+all
+come
+country
+for
+good
+is
+men
+of
+the
+the
+their
+time
+to
+to
+```
+As you can see from the output of this example, compareTo( ) takes into account uppercase and lowercase letters. The word "Now" came out before all the others because it begins with an uppercase letter, which means it has a lower value in the ASCII character set.
+
+Example 2: compareTo method return different values example
+```java
+String s1 = "Hello World";
+String s2 = "Hello World";
+String s3 = "Java";
+String s4 = "Guides";
+System.out.println(s1.compareTo(s2));// 0 because both are equal
+System.out.println(s1.compareTo(s3));// -2 because "H" is 2 times lower than "J"
+System.out.println(s1.compareTo(s4));// 1 because "G" is 1 times greater than "H"
+```
+Output:
+```
+0
+-2
+1
+```
+Example 3: Compare string with black or empty string using compareTo() method.
+Note that compare with empty string, returns length of the string.
+```java
+String s1 = "hello";
+String s2 = "";
+String s3 = "me";
+
+// compare with empty string, returns length of the string
+System.out.println(s1.compareTo(s2));
+
+// If first string is empty, result would be negative
+System.out.println(s2.compareTo(s3));
+```
+Output:
+```
+5
+-2
+```
+### compareToIgnoreCase(String str)
+Compares two strings lexicographically, ignoring case differences. This method returns an integer whose sign is that of calling compareTo with normalized versions of the strings where case differences have been eliminated by calling Character.toLowerCase(Character.toUpperCase(character)) on each character.
+
+Example: 
+```java
+String s1="Hello World";  
+String s2="hello world";  
+String s3="Java";  
+String s4="java";  
+System.out.println(s1.compareToIgnoreCase(s2));
+System.out.println(s3.compareToIgnoreCase(s4));  
+```
+Output:
+```
+0
+0
+```
+This method returns a negative integer, zero, or a positive integer as the specified String is greater than, equal to, or less than this String, ignoring case considerations.
+
+### concat(String str)
+
+Concatenates the specified string to the end of this string. 
+
+This method creates a new object that contains the invoking string with the contents of str appended to the end. _concat( )_ performs the same function as +.
+
+Example:
+```java
+public class ConcatExmaple {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		str = str.concat(".net");
+		System.out.println("Concatenates the specified string to the end of this string : " + str);
+		
+		System.out.println("cares".concat("s"));
+		System.out.println("to".concat("get"));
+	}
+}
+```
+Output:
+```
+Concatenates the specified string to the end of this string : javaguides.net
+caress
+toget
+```
+### contains(CharSequence s)
+Returns true if and only if this string contains the specified sequence of char values.
+
+Example:
+```java
+public class ContainsExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		boolean contains = str.contains("guides");
+		System.out.println("Contains : " + contains);
+	}
+}
+```
+Output:
+```
+Contains : true
+```
+contentEquals(CharSequence cs)
