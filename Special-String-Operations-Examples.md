@@ -177,7 +177,10 @@ Fortunately, this is easy to do. The toString( ) method has this general form:
 String toString( )
 ```
 To implement toString( ), simply return a String object that contains the human-readable string that appropriately describes an object of your class.
-For example, they can be used in print( ) and println( ) statements and in concatenation expressions. The following program demonstrates this by overriding toString( ) for the Box class:
+
+For example, they can be used in print( ) and println( ) statements and in concatenation expressions. 
+
+The following program demonstrates this by overriding toString( ) for the Box class:
 ```java
 class Box {
 	double width;
