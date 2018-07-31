@@ -421,4 +421,121 @@ Output:
 ```
 Contains : true
 ```
-contentEquals(CharSequence cs)
+### contentEquals()
+There are two versions of contentEquals methods;
+
+1. contentEquals(CharSequence cs) - Compares this string to the specified CharSequence.
+2. contentEquals(StringBuffer sb) - Compares this string to the specified StringBuffer.
+
+Example:
+
+```java
+public class ContentEqualsExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		String subStr = "javaguides";
+		
+		boolean isContentEquals = str.contentEquals(subStr);
+		System.out.println("isContentEquals :: " + isContentEquals);
+		
+		isContentEquals = str.contentEquals(new StringBuffer(subStr));
+		
+		System.out.println("isContentEquals :: " + isContentEquals);
+	}
+}
+```
+Output:
+```
+isContentEquals :: true
+isContentEquals :: true
+```
+
+### endsWith(String suffix)
+
+This method tests if this string ends with the specified suffix. Returns true if the character sequence represented by the argument is a suffix of the character sequence represented by this object; false otherwise.
+
+Example:
+```java
+public class EndsWithExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		String subStr = "guides";
+		boolean endsWith = str.endsWith(subStr);
+		System.out.println(str + " endsWith " + subStr +"  :: " + endsWith);
+	}
+}
+```
+Output:
+```
+javaguides endsWith guides  :: true
+```
+### equals(Object anObject) and equalsIgnoreCase(String anotherString)
+
+To compare two strings for equality, use equals( ). It has this general form:
+```java
+boolean equals(Object str)
+```
+Here, str is the String object being compared with the invoking String object. It returns true if the strings contain the same characters in the same order, and false otherwise. The comparison is case-sensitive.
+
+To perform a comparison that ignores case differences, call equalsIgnoreCase( ). When it compares two strings, it considers A-Z to be the same as a-z. It has this general form:
+```java
+boolean equalsIgnoreCase(String str)
+```
+Here, str is the String object being compared with the invoking String object. It, too, returns true if the strings contain the same characters in the same order, and false otherwise.
+
+Here is an example that demonstrates equals( ) and equalsIgnoreCase( ):
+```java
+// Demonstrate equals() and equalsIgnoreCase().
+class equalsDemo {
+	public static void main(String args[]) {
+		String s1 = "Hello";
+		String s2 = "Hello";
+		String s3 = "Good-bye";
+		String s4 = "HELLO";
+		System.out.println(s1 + " equals " + s2 + " -> " + s1.equals(s2));
+		System.out.println(s1 + " equals " + s3 + " -> " + s1.equals(s3));
+		System.out.println(s1 + " equals " + s4 + " -> " + s1.equals(s4));
+		System.out.println(s1 + " equalsIgnoreCase " + s4 + " -> " + s1.equalsIgnoreCase(s4));
+	}
+}
+```
+The output from the program is shown here:
+```
+Hello equals Hello -> true
+Hello equals Good-bye -> false
+Hello equals HELLO -> false
+Hello equalsIgnoreCase HELLO -> true
+```
+Example 2:
+```java
+public class EqualsExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		String str1 = "javaguides";
+		String str3 = "javatutorial";
+		boolean equal = str.equals(str1);
+		System.out.println(" Is both string are equal :: " + equal);
+	}
+
+}
+```
+Output:
+```
+ Is both string are equal :: true
+```
+Example 3:
+```java
+public class EqualsIgnoreCaseExample {
+	public static void main(String[] args) {
+		String str = "javaguides";
+		boolean equal = str.equalsIgnoreCase("JAVAguides");
+		System.out.println("Strings are equal :: "  + equal);
+	}
+}
+```
+Output:
+```
+Strings are equal :: true
+```
+
+
