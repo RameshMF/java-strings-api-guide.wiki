@@ -184,3 +184,37 @@ Appends the string representation of a  subarray of the char array argument to t
 Appends a subsequence of the specified  CharSequence to this sequence. : javaguide
 Appends the string representation of the  codePoint argument to this sequence.  : 
 ```
+
+### int java.lang.StringBuffer.capacity()
+
+This method returns the current capacity. The capacity is the amount of storage available for newly inserted characters, beyond which an allocation will occur.
+
+Example: This simple program demonstrate the usage of _capacity()_ method.
+```java
+public class CapacityExample {
+	public static void main(String[] args) {
+		StringBuffer builder = new StringBuffer("javaguides");
+		int capacity = builder.capacity();
+		
+		// inital capacity
+		System.out.println(new StringBuffer().capacity());
+		
+		// intial capacity 16 + number of characters in string
+		System.out.println("Capacity of the string :: " + capacity);
+	}
+}
+```
+Output:
+```
+16
+Capacity of the string :: 26
+```
+
+### char java.lang.StringBuffer.charAt(int index)
+
+Returns the char value at the specified index. An index ranges from zero to length() - 1. The first char value of the sequence is at index zero, the next at index one, and so on, as for array indexing. 
+
+To extract a single character from a _String_, you can refer directly to an individual character via the _charAt( )_ method.
+
+**Example 1:** Returns the char value at the specified index of this string. The first char value is at index 0.
+```java
