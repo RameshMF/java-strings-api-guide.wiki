@@ -73,6 +73,7 @@ Output:
 ```
 charSequence
 ```
+## StringBuffer APIs/Methods
 ### append() methods
 It has several overloaded versions. Here are a all of its forms:
 
