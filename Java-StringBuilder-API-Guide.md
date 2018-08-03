@@ -289,7 +289,7 @@ Output:
 ```
 the character (Unicode code point) at the before specified index is :: 106
 ```
-
+### codePointCount(int beginIndex, int endIndex)
 This method returns the number of Unicode code points in the specified text range of this String. The text range begins at the specified beginIndex and extends to the char at index endIndex - 1. 
 
 This method throws _IndexOutOfBoundsException_ - if the beginIndex is negative, or endIndex is larger than the length of this String, or beginIndex is larger than endIndex.
@@ -688,4 +688,4 @@ Output:
 
 ## Reference
 
-https://docs.oracle.com/javase/8/docs/api/java/lang/StringBuffer.html
+https://docs.oracle.com/javase/8/docs/api/java/lang/StringBuilder.html
