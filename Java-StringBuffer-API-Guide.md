@@ -220,6 +220,7 @@ This method throws _IndexOutOfBoundsException_ - if index is negative or greater
 
 **Example 1:** Returns the char value at the specified index of this string. The first char value is at index 0.
 ```java
+StringBuffer buffer = new StringBuffer("Welcome to string handling guide");
 char ch1 = buffer.charAt(0);
 char ch2 = buffer.charAt(5);
 char ch3 = buffer.charAt(11);
@@ -304,7 +305,7 @@ Output:
 ```
 the character (Unicode code point) at the before specified index is :: 106
 ```
-
+### codePointCount(int beginIndex, int endIndex)
 This method returns the number of Unicode code points in the specified text range of this String. The text range begins at the specified beginIndex and extends to the char at index endIndex - 1. 
 
 This method throws _IndexOutOfBoundsException_ - if the beginIndex is negative, or endIndex is larger than the length of this String, or beginIndex is larger than endIndex.
@@ -357,8 +358,8 @@ Example: Example to delete character 'g' from string 'javaguides' using deleteCh
 ```
 public class DeleteCharAtExample {
 	public static void main(String[] args) {
-		StringBuffer subBuilder1 = new StringBuffer("javaguides").deleteCharAt(4);
-		System.out.println("Delete char 'g' from string 'javaguides' : " + subBuilder1);
+		StringBuffer buffer = new StringBuffer("javaguides").deleteCharAt(4);
+		System.out.println("Delete char 'g' from string 'javaguides' : " + buffer);
 	}
 }
 ```
@@ -590,8 +591,8 @@ Output:
 ```
 javaguides
 ```
-### StringBuffer replace(int start, int end, String str)
-Replaces the characters in a substring of this sequence with characters in the specified String.
+### StringBuffer reverse()
+Causes this character sequence to be replaced by the reverse of the sequence.
 
 Example: Example to reverse the given String "javaguides" using reverse() method.
 ```java
