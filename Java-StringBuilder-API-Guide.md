@@ -310,7 +310,7 @@ Output:
 length of the string :: 10
 the character (Unicode code point) at the specified index is :: 10
 ```
-### StringBuffer java.lang.StringBuffer.delete(int start, int end)
+### StringBuilder java.lang.StringBuilder.delete(int start, int end)
 
 This method removes the characters in a substring of this sequence. The substring begins at the specified start and extends to the character at index end - 1 or to the end of the sequence if no such character exists. If start is equal to end, no changes are made.
 
@@ -350,7 +350,7 @@ Output:
 ```
 Delete char 'g' from string 'javaguides' : javauides
 ```
-### void java.lang.StringBuffer.ensureCapacity(int minimumCapacity)
+### void java.lang.StringBuilder.ensureCapacity(int minimumCapacity)
 
 Ensures that the capacity is at least equal to the specified minimum. If the current capacity is less than the argument, then a new internal array is allocated with greater capacity. The new capacity is the larger of: 
 * The minimumCapacity argument. 
@@ -428,18 +428,18 @@ Output:
 ```
 ### insert() methods
 insert() method has 12 overloaded versions. Here are a all of its forms:
-1. _StringBuffer insert(int offset, boolean b)_ - Inserts the string representation of the boolean argument into this sequence.
-1. _StringBuffer insert(int offset, char c)_ - Inserts the string representation of the char argument into this sequence.
-1. _StringBuffer insert(int offset, char[] str)_ - Inserts the string representation of the char array argument into this sequence.
-1. _StringBuffer insert(int index, char[] str, int offset, int len)_ - Inserts the string representation of a subarray of the str array argument into this sequence.
-1. _StringBuffer insert(int dstOffset, CharSequence s)_ - Inserts the specified CharSequence into this sequence.
-1. _StringBuffer insert(int dstOffset, CharSequence s, int start, int end)_ - Inserts a subsequence of the specified CharSequence into this sequence.
-1. _StringBuffer insert(int offset, double d)_ - Inserts the string representation of the double argument into this sequence.
-1. _StringBuffer insert(int offset, float f)_ - Inserts the string representation of the float argument into this sequence.
-1. _StringBuffer insert(int offset, int i)_ - Inserts the string representation of the second int argument into this sequence.
-1. _StringBuffer insert(int offset, long l)_ - Inserts the string representation of the long argument into this sequence.
-1. _StringBuffer insert(int offset, Object obj)_ - Inserts the string representation of the Object argument into this character sequence.
-1. _StringBuffer insert(int offset, String str)_ - Inserts the string into this character sequence.
+1. _StringBuilder insert(int offset, boolean b)_ - Inserts the string representation of the boolean argument into this sequence.
+1. _StringBuilder insert(int offset, char c)_ - Inserts the string representation of the char argument into this sequence.
+1. _StringBuilder insert(int offset, char[] str)_ - Inserts the string representation of the char array argument into this sequence.
+1. _StringBuilder insert(int index, char[] str, int offset, int len)_ - Inserts the string representation of a subarray of the str array argument into this sequence.
+1. _StringBuilder insert(int dstOffset, CharSequence s)_ - Inserts the specified CharSequence into this sequence.
+1. _StringBuilder insert(int dstOffset, CharSequence s, int start, int end)_ - Inserts a subsequence of the specified CharSequence into this sequence.
+1. _StringBuilder insert(int offset, double d)_ - Inserts the string representation of the double argument into this sequence.
+1. _StringBuilder insert(int offset, float f)_ - Inserts the string representation of the float argument into this sequence.
+1. _StringBuilder insert(int offset, int i)_ - Inserts the string representation of the second int argument into this sequence.
+1. _StringBuilder insert(int offset, long l)_ - Inserts the string representation of the long argument into this sequence.
+1. _StringBuilder insert(int offset, Object obj)_ - Inserts the string representation of the Object argument into this character sequence.
+1. _StringBuilder insert(int offset, String str)_ - Inserts the string into this character sequence.
 
 Example: Below simple program demonstrate the usage of all insert() overloaded methods.
 ```java
@@ -555,10 +555,10 @@ Example: Example to replace string "ja" with string "java" using replace() metho
 ```java
 public class ReplaceExample {
 	public static void main(String[] args) {
-		StringBuffer buffer = new StringBuffer("jaguides");
+		StringBuilder buffer = new StringBuilder("jaguides");
 		
 		// replace ja with java- start index 0 and end index -1
-		StringBuffer subBuffer = buffer.replace(0, 2, "java");
+		StringBuilder subBuffer = buffer.replace(0, 2, "java");
 		
 		System.out.println(subBuffer);
 	}
@@ -568,7 +568,7 @@ Output:
 ```
 javaguides
 ```
-### StringBuffer reverse()
+### StringBuilder reverse()
 Causes this character sequence to be replaced by the reverse of the sequence.
 
 Example: Example to reverse the given String "javaguides" using reverse() method.
@@ -605,7 +605,7 @@ Javaguides
 ### void setLength(int newLength)
 Sets the length of the character sequence.
 
-Example: Example to reset the length of the StringBuffer using setLength() method.
+Example: Example to reset the length of the StringBuilder using setLength() method.
 
 ```java
 public class SetLengthExample {
