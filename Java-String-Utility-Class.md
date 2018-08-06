@@ -9,7 +9,6 @@ Note that the popular frameworks like Spring, Hibernate and Apache projects uses
 Don't forget to checkout to 27 Useful String Utility Methods
 
 ## StringUtility.java
-```java
 package com.javaguides.strings;
 
 import java.io.BufferedReader;
@@ -21,11 +20,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Properties;
 
 /**
@@ -93,20 +90,7 @@ public class StringUtility {
 	 * <p>
 	 * Checks if a CharSequence is empty ("") or null.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isEmpty(null)      = true
-	 * StringUtils.isEmpty("")        = true
-	 * StringUtils.isEmpty(" ")       = false
-	 * StringUtils.isEmpty("bob")     = false
-	 * StringUtils.isEmpty("  bob  ") = false
-	 * </pre>
-	 *
-	 * <p>
-	 * NOTE: This method changed in Lang version 2.0. It no longer trims the
-	 * CharSequence. That functionality is available in isBlank().
-	 * </p>
-	 *
+	 * 
 	 * @param cs
 	 *            the CharSequence to check, may be null
 	 * @return {@code true} if the CharSequence is empty or null
@@ -121,15 +105,7 @@ public class StringUtility {
 	 * <p>
 	 * Checks if a CharSequence is not empty ("") and not null.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isNotEmpty(null)      = false
-	 * StringUtils.isNotEmpty("")        = false
-	 * StringUtils.isNotEmpty(" ")       = true
-	 * StringUtils.isNotEmpty("bob")     = true
-	 * StringUtils.isNotEmpty("  bob  ") = true
-	 * </pre>
-	 *
+	 * 
 	 * @param cs
 	 *            the CharSequence to check, may be null
 	 * @return {@code true} if the CharSequence is not empty and not null
@@ -144,20 +120,7 @@ public class StringUtility {
 	 * <p>
 	 * Checks if any of the CharSequences are empty ("") or null.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isAnyEmpty((String) null)    = true
-	 * StringUtils.isAnyEmpty((String[]) null)  = false
-	 * StringUtils.isAnyEmpty(null, "foo")      = true
-	 * StringUtils.isAnyEmpty("", "bar")        = true
-	 * StringUtils.isAnyEmpty("bob", "")        = true
-	 * StringUtils.isAnyEmpty("  bob  ", null)  = true
-	 * StringUtils.isAnyEmpty(" ", "bar")       = false
-	 * StringUtils.isAnyEmpty("foo", "bar")     = false
-	 * StringUtils.isAnyEmpty(new String[]{})   = false
-	 * StringUtils.isAnyEmpty(new String[]{""}) = true
-	 * </pre>
-	 *
+	 * 
 	 * @param css
 	 *            the CharSequences to check, may be null or empty
 	 * @return {@code true} if any of the CharSequences are empty or null
@@ -179,20 +142,7 @@ public class StringUtility {
 	 * <p>
 	 * Checks if none of the CharSequences are empty ("") or null.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isNoneEmpty((String) null)    = false
-	 * StringUtils.isNoneEmpty((String[]) null)  = true
-	 * StringUtils.isNoneEmpty(null, "foo")      = false
-	 * StringUtils.isNoneEmpty("", "bar")        = false
-	 * StringUtils.isNoneEmpty("bob", "")        = false
-	 * StringUtils.isNoneEmpty("  bob  ", null)  = false
-	 * StringUtils.isNoneEmpty(new String[] {})  = true
-	 * StringUtils.isNoneEmpty(new String[]{""}) = false
-	 * StringUtils.isNoneEmpty(" ", "bar")       = true
-	 * StringUtils.isNoneEmpty("foo", "bar")     = true
-	 * </pre>
-	 *
+	 * 
 	 * @param css
 	 *            the CharSequences to check, may be null or empty
 	 * @return {@code true} if none of the CharSequences are empty or null
@@ -206,19 +156,7 @@ public class StringUtility {
 	 * <p>
 	 * Checks if all of the CharSequences are empty ("") or null.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isAllEmpty(null)             = true
-	 * StringUtils.isAllEmpty(null, "")         = true
-	 * StringUtils.isAllEmpty(new String[] {})  = true
-	 * StringUtils.isAllEmpty(null, "foo")      = false
-	 * StringUtils.isAllEmpty("", "bar")        = false
-	 * StringUtils.isAllEmpty("bob", "")        = false
-	 * StringUtils.isAllEmpty("  bob  ", null)  = false
-	 * StringUtils.isAllEmpty(" ", "bar")       = false
-	 * StringUtils.isAllEmpty("foo", "bar")     = false
-	 * </pre>
-	 *
+	 * 
 	 * @param css
 	 *            the CharSequences to check, may be null or empty
 	 * @return {@code true} if all of the CharSequences are empty or null
@@ -244,15 +182,7 @@ public class StringUtility {
 	 * <p>
 	 * Whitespace is defined by {@link Character#isWhitespace(char)}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isBlank(null)      = true
-	 * StringUtils.isBlank("")        = true
-	 * StringUtils.isBlank(" ")       = true
-	 * StringUtils.isBlank("bob")     = false
-	 * StringUtils.isBlank("  bob  ") = false
-	 * </pre>
-	 *
+	 * 
 	 * @param cs
 	 *            the CharSequence to check, may be null
 	 * @return {@code true} if the CharSequence is null, empty or whitespace
@@ -284,14 +214,6 @@ public class StringUtility {
 	 * Whitespace is defined by {@link Character#isWhitespace(char)}.
 	 * </p>
 	 *
-	 * <pre>
-	 * StringUtils.isNotBlank(null)      = false
-	 * StringUtils.isNotBlank("")        = false
-	 * StringUtils.isNotBlank(" ")       = false
-	 * StringUtils.isNotBlank("bob")     = true
-	 * StringUtils.isNotBlank("  bob  ") = true
-	 * </pre>
-	 *
 	 * @param cs
 	 *            the CharSequence to check, may be null
 	 * @return {@code true} if the CharSequence is not empty and not null and
@@ -313,21 +235,7 @@ public class StringUtility {
 	 * <p>
 	 * Whitespace is defined by {@link Character#isWhitespace(char)}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isAnyBlank((String) null)    = true
-	 * StringUtils.isAnyBlank((String[]) null)  = false
-	 * StringUtils.isAnyBlank(null, "foo")      = true
-	 * StringUtils.isAnyBlank(null, null)       = true
-	 * StringUtils.isAnyBlank("", "bar")        = true
-	 * StringUtils.isAnyBlank("bob", "")        = true
-	 * StringUtils.isAnyBlank("  bob  ", null)  = true
-	 * StringUtils.isAnyBlank(" ", "bar")       = true
-	 * StringUtils.isAnyBlank(new String[] {})  = false
-	 * StringUtils.isAnyBlank(new String[]{""}) = true
-	 * StringUtils.isAnyBlank("foo", "bar")     = false
-	 * </pre>
-	 *
+	 * 
 	 * @param css
 	 *            the CharSequences to check, may be null or empty
 	 * @return {@code true} if any of the CharSequences are empty or null or
@@ -355,21 +263,7 @@ public class StringUtility {
 	 * <p>
 	 * Whitespace is defined by {@link Character#isWhitespace(char)}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isNoneBlank((String) null)    = false
-	 * StringUtils.isNoneBlank((String[]) null)  = true
-	 * StringUtils.isNoneBlank(null, "foo")      = false
-	 * StringUtils.isNoneBlank(null, null)       = false
-	 * StringUtils.isNoneBlank("", "bar")        = false
-	 * StringUtils.isNoneBlank("bob", "")        = false
-	 * StringUtils.isNoneBlank("  bob  ", null)  = false
-	 * StringUtils.isNoneBlank(" ", "bar")       = false
-	 * StringUtils.isNoneBlank(new String[] {})  = true
-	 * StringUtils.isNoneBlank(new String[]{""}) = false
-	 * StringUtils.isNoneBlank("foo", "bar")     = true
-	 * </pre>
-	 *
+	 * 
 	 * @param css
 	 *            the CharSequences to check, may be null or empty
 	 * @return {@code true} if none of the CharSequences are empty or null or
@@ -389,19 +283,7 @@ public class StringUtility {
 	 * <p>
 	 * Whitespace is defined by {@link Character#isWhitespace(char)}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isAllBlank(null)             = true
-	 * StringUtils.isAllBlank(null, "foo")      = false
-	 * StringUtils.isAllBlank(null, null)       = true
-	 * StringUtils.isAllBlank("", "bar")        = false
-	 * StringUtils.isAllBlank("bob", "")        = false
-	 * StringUtils.isAllBlank("  bob  ", null)  = false
-	 * StringUtils.isAllBlank(" ", "bar")       = false
-	 * StringUtils.isAllBlank("foo", "bar")     = false
-	 * StringUtils.isAllBlank(new String[] {})  = true
-	 * </pre>
-	 *
+	 * 
 	 * @param css
 	 *            the CharSequences to check, may be null or empty
 	 * @return {@code true} if all of the CharSequences are empty or null or
@@ -496,20 +378,6 @@ public class StringUtility {
 	 * A {@code null} input String returns {@code null}.
 	 * </p>
 	 *
-	 * <pre>
-	 * StringUtils.upperCase(null)  = null
-	 * StringUtils.upperCase("")    = ""
-	 * StringUtils.upperCase("aBc") = "ABC"
-	 * </pre>
-	 *
-	 * <p>
-	 * <strong>Note:</strong> As described in the documentation for
-	 * {@link String#toUpperCase()}, the result of this method is affected by
-	 * the current locale. For platform-independent case transformations, the
-	 * method {@link #lowerCase(String, Locale)} should be used with a specific
-	 * locale (e.g. {@link Locale#ENGLISH}).
-	 * </p>
-	 *
 	 * @param str
 	 *            the String to upper case, may be null
 	 * @return the upper cased String, {@code null} if null String input
@@ -530,12 +398,6 @@ public class StringUtility {
 	 * <p>
 	 * A {@code null} input String returns {@code null}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.upperCase(null, Locale.ENGLISH)  = null
-	 * StringUtils.upperCase("", Locale.ENGLISH)    = ""
-	 * StringUtils.upperCase("aBc", Locale.ENGLISH) = "ABC"
-	 * </pre>
 	 *
 	 * @param str
 	 *            the String to upper case, may be null
@@ -561,20 +423,6 @@ public class StringUtility {
 	 * A {@code null} input String returns {@code null}.
 	 * </p>
 	 *
-	 * <pre>
-	 * StringUtils.lowerCase(null)  = null
-	 * StringUtils.lowerCase("")    = ""
-	 * StringUtils.lowerCase("aBc") = "abc"
-	 * </pre>
-	 *
-	 * <p>
-	 * <strong>Note:</strong> As described in the documentation for
-	 * {@link String#toLowerCase()}, the result of this method is affected by
-	 * the current locale. For platform-independent case transformations, the
-	 * method {@link #lowerCase(String, Locale)} should be used with a specific
-	 * locale (e.g. {@link Locale#ENGLISH}).
-	 * </p>
-	 *
 	 * @param str
 	 *            the String to lower case, may be null
 	 * @return the lower cased String, {@code null} if null String input
@@ -595,12 +443,6 @@ public class StringUtility {
 	 * <p>
 	 * A {@code null} input String returns {@code null}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.lowerCase(null, Locale.ENGLISH)  = null
-	 * StringUtils.lowerCase("", Locale.ENGLISH)    = ""
-	 * StringUtils.lowerCase("aBc", Locale.ENGLISH) = "abc"
-	 * </pre>
 	 *
 	 * @param str
 	 *            the String to lower case, may be null
@@ -625,16 +467,7 @@ public class StringUtility {
 	 * <p>
 	 * A {@code null} or empty ("") String input returns {@code 0}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.countMatches(null, *)       = 0
-	 * StringUtils.countMatches("", *)         = 0
-	 * StringUtils.countMatches("abba", 0)  = 0
-	 * StringUtils.countMatches("abba", 'a')   = 2
-	 * StringUtils.countMatches("abba", 'b')  = 2
-	 * StringUtils.countMatches("abba", 'x') = 0
-	 * </pre>
-	 *
+	 * 
 	 * @param str
 	 *            the CharSequence to check, may be null
 	 * @param ch
@@ -668,16 +501,7 @@ public class StringUtility {
 	 * {@code null} will return {@code false}. An empty CharSequence
 	 * (length()=0) will return {@code false}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isAlpha(null)   = false
-	 * StringUtils.isAlpha("")     = false
-	 * StringUtils.isAlpha("  ")   = false
-	 * StringUtils.isAlpha("abc")  = true
-	 * StringUtils.isAlpha("ab2c") = false
-	 * StringUtils.isAlpha("ab-c") = false
-	 * </pre>
-	 *
+	 * 
 	 * @param cs
 	 *            the CharSequence to check, may be null
 	 * @return {@code true} if only contains letters, and is non-null
@@ -707,17 +531,7 @@ public class StringUtility {
 	 * {@code null} will return {@code false} An empty CharSequence (length()=0)
 	 * will return {@code true}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isAlphaSpace(null)   = false
-	 * StringUtils.isAlphaSpace("")     = true
-	 * StringUtils.isAlphaSpace("  ")   = true
-	 * StringUtils.isAlphaSpace("abc")  = true
-	 * StringUtils.isAlphaSpace("ab c") = true
-	 * StringUtils.isAlphaSpace("ab2c") = false
-	 * StringUtils.isAlphaSpace("ab-c") = false
-	 * </pre>
-	 *
+	 * 
 	 * @param cs
 	 *            the CharSequence to check, may be null
 	 * @return {@code true} if only contains letters and space, and is non-null
@@ -746,17 +560,7 @@ public class StringUtility {
 	 * {@code null} will return {@code false}. An empty CharSequence
 	 * (length()=0) will return {@code false}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isAlphanumeric(null)   = false
-	 * StringUtils.isAlphanumeric("")     = false
-	 * StringUtils.isAlphanumeric("  ")   = false
-	 * StringUtils.isAlphanumeric("abc")  = true
-	 * StringUtils.isAlphanumeric("ab c") = false
-	 * StringUtils.isAlphanumeric("ab2c") = true
-	 * StringUtils.isAlphanumeric("ab-c") = false
-	 * </pre>
-	 *
+	 * 
 	 * @param cs
 	 *            the CharSequence to check, may be null
 	 * @return {@code true} if only contains letters or digits, and is non-null
@@ -787,16 +591,6 @@ public class StringUtility {
 	 * {@code null} will return {@code false}. An empty CharSequence
 	 * (length()=0) will return {@code true}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isAlphanumericSpace(null)   = false
-	 * StringUtils.isAlphanumericSpace("")     = true
-	 * StringUtils.isAlphanumericSpace("  ")   = true
-	 * StringUtils.isAlphanumericSpace("abc")  = true
-	 * StringUtils.isAlphanumericSpace("ab c") = true
-	 * StringUtils.isAlphanumericSpace("ab2c") = true
-	 * StringUtils.isAlphanumericSpace("ab-c") = false
-	 * </pre>
 	 *
 	 * @param cs
 	 *            the CharSequence to check, may be null
@@ -837,20 +631,6 @@ public class StringUtility {
 	 * respectively.
 	 * </p>
 	 *
-	 * <pre>
-	 * StringUtils.isNumeric(null)   = false
-	 * StringUtils.isNumeric("")     = false
-	 * StringUtils.isNumeric("  ")   = false
-	 * StringUtils.isNumeric("123")  = true
-	 * StringUtils.isNumeric("\u0967\u0968\u0969")  = true
-	 * StringUtils.isNumeric("12 3") = false
-	 * StringUtils.isNumeric("ab2c") = false
-	 * StringUtils.isNumeric("12-3") = false
-	 * StringUtils.isNumeric("12.3") = false
-	 * StringUtils.isNumeric("-123") = false
-	 * StringUtils.isNumeric("+123") = false
-	 * </pre>
-	 *
 	 * @param cs
 	 *            the CharSequence to check, may be null
 	 * @return {@code true} if only contains digits, and is non-null
@@ -882,19 +662,6 @@ public class StringUtility {
 	 * (length()=0) will return {@code true}.
 	 * </p>
 	 *
-	 * <pre>
-	 * StringUtils.isNumericSpace(null)   = false
-	 * StringUtils.isNumericSpace("")     = true
-	 * StringUtils.isNumericSpace("  ")   = true
-	 * StringUtils.isNumericSpace("123")  = true
-	 * StringUtils.isNumericSpace("12 3") = true
-	 * StringUtils.isNumeric("\u0967\u0968\u0969")  = true
-	 * StringUtils.isNumeric("\u0967\u0968 \u0969")  = true
-	 * StringUtils.isNumericSpace("ab2c") = false
-	 * StringUtils.isNumericSpace("12-3") = false
-	 * StringUtils.isNumericSpace("12.3") = false
-	 * </pre>
-	 *
 	 * @param cs
 	 *            the CharSequence to check, may be null
 	 * @return {@code true} if only contains digits or space, and is non-null
@@ -923,17 +690,7 @@ public class StringUtility {
 	 * <p>
 	 * An empty ("") String will be returned if no digits found in {@code str}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.getDigits(null)  = null
-	 * StringUtils.getDigits("")    = ""
-	 * StringUtils.getDigits("abc") = ""
-	 * StringUtils.getDigits("1000$") = "1000"
-	 * StringUtils.getDigits("1123~45") = "112345"
-	 * StringUtils.getDigits("(541) 754-3010") = "5417543010"
-	 * StringUtils.getDigits("\u0967\u0968\u0969") = "\u0967\u0968\u0969"
-	 * </pre>
-	 *
+	 * 
 	 * @param str
 	 *            the String to extract digits from, may be null
 	 * @return String with only digits, or an empty ("") String if no digits
@@ -968,16 +725,7 @@ public class StringUtility {
 	 * {@code null} will return {@code false}. An empty CharSequence
 	 * (length()=0) will return {@code true}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isWhitespace(null)   = false
-	 * StringUtils.isWhitespace("")     = true
-	 * StringUtils.isWhitespace("  ")   = true
-	 * StringUtils.isWhitespace("abc")  = false
-	 * StringUtils.isWhitespace("ab2c") = false
-	 * StringUtils.isWhitespace("ab-c") = false
-	 * </pre>
-	 *
+	 * 
 	 * @param cs
 	 *            the CharSequence to check, may be null
 	 * @return {@code true} if only contains whitespace, and is non-null
@@ -1007,18 +755,7 @@ public class StringUtility {
 	 * {@code null} will return {@code false}. An empty CharSequence
 	 * (length()=0) will return {@code false}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isAllLowerCase(null)   = false
-	 * StringUtils.isAllLowerCase("")     = false
-	 * StringUtils.isAllLowerCase("  ")   = false
-	 * StringUtils.isAllLowerCase("abc")  = true
-	 * StringUtils.isAllLowerCase("abC")  = false
-	 * StringUtils.isAllLowerCase("ab c") = false
-	 * StringUtils.isAllLowerCase("ab1c") = false
-	 * StringUtils.isAllLowerCase("ab/c") = false
-	 * </pre>
-	 *
+	 * 
 	 * @param cs
 	 *            the CharSequence to check, may be null
 	 * @return {@code true} if only contains lowercase characters, and is
@@ -1049,18 +786,7 @@ public class StringUtility {
 	 * {@code null} will return {@code false}. An empty String (length()=0) will
 	 * return {@code false}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isAllUpperCase(null)   = false
-	 * StringUtils.isAllUpperCase("")     = false
-	 * StringUtils.isAllUpperCase("  ")   = false
-	 * StringUtils.isAllUpperCase("ABC")  = true
-	 * StringUtils.isAllUpperCase("aBC")  = false
-	 * StringUtils.isAllUpperCase("A C")  = false
-	 * StringUtils.isAllUpperCase("A1C")  = false
-	 * StringUtils.isAllUpperCase("A/C")  = false
-	 * </pre>
-	 *
+	 * 
 	 * @param cs
 	 *            the CharSequence to check, may be null
 	 * @return {@code true} if only contains uppercase characters, and is
@@ -1092,19 +818,7 @@ public class StringUtility {
 	 * {@code null} will return {@code false}. An empty CharSequence
 	 * ({@code length()=0}) will return {@code false}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.isMixedCase(null)    = false
-	 * StringUtils.isMixedCase("")      = false
-	 * StringUtils.isMixedCase("ABC")   = false
-	 * StringUtils.isMixedCase("abc")   = false
-	 * StringUtils.isMixedCase("aBc")   = true
-	 * StringUtils.isMixedCase("A c")   = true
-	 * StringUtils.isMixedCase("A1c")   = true
-	 * StringUtils.isMixedCase("a/C")   = true
-	 * StringUtils.isMixedCase("aC\t")  = true
-	 * </pre>
-	 *
+	 * 
 	 * @param cs
 	 *            the CharSequence to check, may be null
 	 * @return {@code true} if the CharSequence contains both uppercase and
@@ -1137,13 +851,7 @@ public class StringUtility {
 	 * Returns either the passed in String, or if the String is {@code null}, an
 	 * empty String ("").
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.defaultString(null)  = ""
-	 * StringUtils.defaultString("")    = ""
-	 * StringUtils.defaultString("bat") = "bat"
-	 * </pre>
-	 *
+	 * 
 	 * @see ObjectUtils#toString(Object)
 	 * @see String#valueOf(Object)
 	 * @param str
@@ -1159,13 +867,7 @@ public class StringUtility {
 	 * Returns either the passed in String, or if the String is {@code null},
 	 * the value of {@code defaultStr}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.defaultString(null, "NULL")  = "NULL"
-	 * StringUtils.defaultString("", "NULL")    = ""
-	 * StringUtils.defaultString("bat", "NULL") = "bat"
-	 * </pre>
-	 *
+	 * 
 	 * @see ObjectUtils#toString(Object,String)
 	 * @see String#valueOf(Object)
 	 * @param str
@@ -1193,17 +895,7 @@ public class StringUtility {
 	 * If all values are blank or the array is {@code null} or empty then
 	 * {@code null} is returned.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.firstNonBlank(null, null, null)     = null
-	 * StringUtils.firstNonBlank(null, "", " ")        = null
-	 * StringUtils.firstNonBlank("abc")                = "abc"
-	 * StringUtils.firstNonBlank(null, "xyz")          = "xyz"
-	 * StringUtils.firstNonBlank(null, "", " ", "xyz") = "xyz"
-	 * StringUtils.firstNonBlank(null, "xyz", "abc")   = "xyz"
-	 * StringUtils.firstNonBlank()                     = null
-	 * </pre>
-	 *
+	 * 
 	 * @param <T>
 	 *            the specific kind of CharSequence
 	 * @param values
@@ -1233,18 +925,7 @@ public class StringUtility {
 	 * If all values are empty or the array is {@code null} or empty then
 	 * {@code null} is returned.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.firstNonEmpty(null, null, null)   = null
-	 * StringUtils.firstNonEmpty(null, null, "")     = null
-	 * StringUtils.firstNonEmpty(null, "", " ")      = " "
-	 * StringUtils.firstNonEmpty("abc")              = "abc"
-	 * StringUtils.firstNonEmpty(null, "xyz")        = "xyz"
-	 * StringUtils.firstNonEmpty("", "xyz")          = "xyz"
-	 * StringUtils.firstNonEmpty(null, "xyz", "abc") = "xyz"
-	 * StringUtils.firstNonEmpty()                   = null
-	 * </pre>
-	 *
+	 * 
 	 * @param <T>
 	 *            the specific kind of CharSequence
 	 * @param values
@@ -1274,14 +955,6 @@ public class StringUtility {
 	 * <p>
 	 * Whitespace is defined by {@link Character#isWhitespace(char)}.
 	 * </p>
-	 *
-	 * <pre>
-	 * StringUtils.defaultIfBlank(null, "NULL")  = "NULL"
-	 * StringUtils.defaultIfBlank("", "NULL")    = "NULL"
-	 * StringUtils.defaultIfBlank(" ", "NULL")   = "NULL"
-	 * StringUtils.defaultIfBlank("bat", "NULL") = "bat"
-	 * StringUtils.defaultIfBlank("", null)      = null
-	 * </pre>
 	 * 
 	 * @param <T>
 	 *            the specific kind of CharSequence
@@ -1303,14 +976,6 @@ public class StringUtility {
 	 * empty or {@code null}, the value of {@code defaultStr}.
 	 * </p>
 	 *
-	 * <pre>
-	 * StringUtils.defaultIfEmpty(null, "NULL")  = "NULL"
-	 * StringUtils.defaultIfEmpty("", "NULL")    = "NULL"
-	 * StringUtils.defaultIfEmpty(" ", "NULL")   = " "
-	 * StringUtils.defaultIfEmpty("bat", "NULL") = "bat"
-	 * StringUtils.defaultIfEmpty("", null)      = null
-	 * </pre>
-	 * 
 	 * @param <T>
 	 *            the specific kind of CharSequence
 	 * @param str
@@ -1742,7 +1407,6 @@ public class StringUtility {
 		}
 	}
 }
-
 ```
 ## StringUtilityTest.java
 JUnit test cases for String Utility methods.
