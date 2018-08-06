@@ -9,6 +9,7 @@ Note that the popular frameworks like Spring, Hibernate and Apache projects uses
 Don't forget to checkout to 27 Useful String Utility Methods
 
 ## StringUtility.java
+```java
 package com.javaguides.strings;
 
 import java.io.BufferedReader;
