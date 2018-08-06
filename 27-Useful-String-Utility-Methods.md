@@ -2,7 +2,7 @@ In this article, we will learn the useful String utility methods. You can use th
 
 Utility methods perform common, often reused functions and they don't require no have object level state, that is they tend to be global functions.
 
-As we know that Java provides built-in functions to handle String operations but however there are few more things we do on a regular basis and can be reused. In this post, we will discuss about commonly used and may be helpful to keep handy as StringUtil class with static methods.
+As we know that Java provides built-in functions to handle String operations but there are few more things we do on a regular basis and can be reused. In this post, we will discuss about commonly used and may be helpful to keep handy as StringUtil class with static methods.
 
 Note that the popular frameworks like Spring, Hibernate and Apache projects uses this kind of common String utility classes or methods as reusable methods.
 
