@@ -1,11 +1,13 @@
 In this article, we will discuss commonly used Java String Utility methods. We can also show you the sample JUnit test cases for String Utility methods.
 
-StringUtility.java class contains very useful String utility methods so you can use them in your day to day project work. 
-These utility methods perform common, often reused functions and they don't require no have object level state, that is they tend to be global functions.
+_StringUtility.java_ class contains very useful String utility methods so you can use them in your day to day project work. These utility methods perform common, often reused functions and they don't require no have object level state, that is they tend to be global functions.
 
-As we know that Java provides built-in functions to handle String operations but however there are few more things we do on a regular basis and can be reused. In this post, we will discuss about commonly used and may be helpful to keep handy as StringUtility class with static methods.
+As we know that Java provides built-in functions to handle String operations but there are few more things we do on a regular basis and can be reused. In this post, we will discuss about commonly used and may be helpful to keep handy as StringUtility class with static methods.
 
 Note that the popular frameworks like Spring, Hibernate and Apache projects uses this kind of common String utility classes or methods as reusable methods.
+
+Don't forget to checkout to 27 Useful String Utility Methods
+
 ## StringUtility.java
 ```java
 package com.javaguides.strings;
@@ -49,42 +51,10 @@ public class StringUtility {
 	 */
 	public static final int INDEX_NOT_FOUND = -1;
 
-	/**
-	 * Check that the given String is neither <code>null</code> nor of length 0.
-	 * Note: Will return <code>true</code> for a String that purely consists of
-	 * whitespace.
-	 * <p/>
-	 * <code>StringUtils.hasLength(null) == false<br/>
-	 * StringUtils.hasLength("") == false<br/>
-	 * StringUtils.hasLength(" ") == true<br/>
-	 * StringUtils.hasLength("Hello") == true</code>
-	 * <p/>
-	 * Copied from the Spring Framework while retaining all license, copyright
-	 * and author information.
-	 *
-	 * @param str
-	 *            the String to check (may be <code>null</code>)
-	 * @return <code>true</code> if the String is not null and has length
-	 * @see #hasText(String)
-	 */
 	public static boolean hasLength(String str) {
 		return (str != null && str.length() > 0);
 	}
 
-	/**
-	 * Copy the given Collection into a String array. The Collection must
-	 * contain String elements only.
-	 * <p/>
-	 * <p>
-	 * Copied from the Spring Framework while retaining all license, copyright
-	 * and author information.
-	 *
-	 * @param collection
-	 *            the Collection to copy
-	 * @return the String array (<code>null</code> if the passed-in Collection
-	 *         was <code>null</code>)
-	 */
-	@SuppressWarnings({ "unchecked" })
 	public static String[] toStringArray(Collection collection) {
 		if (collection == null) {
 			return null;
