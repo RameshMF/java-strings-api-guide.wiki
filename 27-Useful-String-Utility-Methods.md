@@ -1,6 +1,6 @@
-In this article, we will learn the useful String utility methods. You can use these String utility methods in your day to day project work. This post provides a list of 25 useful and commonly used String utility methods.
+In this article, we will learn the useful String utility methods. You can use these String utility methods in your day to day project work. This post provides a list of 27 useful and commonly used String utility methods.
 
-Utility methods perform common, often reused functions and they don't require no have object level state, that is they tend to be global functions.
+Utility methods perform common, often reused functions and they don't require to have object level state, that is they tend to be global functions.
 
 As we know that Java provides built-in functions to handle String operations but there are few more things we do on a regular basis and can be reused. In this post, we will discuss about commonly used and may be helpful to keep handy as StringUtil class with static methods.
 
@@ -8,7 +8,7 @@ Note that the popular frameworks like Spring, Hibernate and Apache projects uses
 
 ## Empty checks methods
 
-### _isEmpty(CharSequence cs)_
+### 1. _isEmpty(CharSequence cs)_
 
 Checks if a CharSequence is empty ("") or null.
 
@@ -28,7 +28,7 @@ public void isEmptyTest() {
 	assertFalse(StringUtility.isEmpty("  bob  "));
 }
 ```
-### _isNotEmpty(final CharSequence cs)_
+### 2. _isNotEmpty(final CharSequence cs)_
 Checks if a CharSequence is not empty ("") and not null.
 
 ```java
@@ -42,7 +42,7 @@ public static boolean isEmpty(final CharSequence cs) {
 ```
 Note that _isNotEmpty()_ internally made a call to isEmpty() method.
 
-### _isAnyEmpty(final CharSequence... css)_
+### 3. _isAnyEmpty(final CharSequence... css)_
 Checks if any of the CharSequences are empty ("") or null.
 ```java
 public static boolean isAnyEmpty(final CharSequence... css) {
@@ -74,7 +74,7 @@ public void isAnyEmptyTest() {
 	assertTrue(StringUtility.isAnyEmpty(new String[]{""}));
 }
 ```
-### _isBlank(final CharSequence cs)_
+### 4. _isBlank(final CharSequence cs)_
 Checks if a CharSequence is empty (""), null or whitespace only.
 This method similar to _isEmpty()_ but additionally check for whitespace.
 ```java
@@ -102,7 +102,7 @@ public void isBlankTest() {
 	assertFalse(StringUtility.isBlank("  bob  "));
 }
 ```
-### _isNotBlank(final CharSequence cs)_
+### 5. _isNotBlank(final CharSequence cs)_
 Checks if a CharSequence is not empty (""), not null and not whitespace only.
 ```java
 public static boolean isNotBlank(final CharSequence cs) {
@@ -111,7 +111,7 @@ public static boolean isNotBlank(final CharSequence cs) {
 ```
 Note that this method internally made a call to isBlank() method.
 
-### _isAnyBlank(final CharSequence... css)_
+### 6. _isAnyBlank(final CharSequence... css)_
 Checks if any of the CharSequences are empty ("") or null or whitespace only.
 ```java
 public static boolean isAnyBlank(final CharSequence... css) {
@@ -143,8 +143,8 @@ public void isAnyBlankTest() {
 	assertFalse(StringUtility.isAnyBlank("foo", "bar"));
 }
 ```
-
-### _containsWhitespace(CharSequence seq)_
+## Check for Whitespace
+### 7. _containsWhitespace(CharSequence seq)_
 Check whether the given CharSequence contains any whitespace characters.
 
 Whitespace is defined by Character.isWhitespace(char).
@@ -181,7 +181,8 @@ public void testContainsWhitespace() {
 	assertTrue(StringUtility.containsWhitespace("a  b"));
 }
 ```
-### _trimArrayElements( String[] array)_
+## Trim Methods
+### 8. _trimArrayElements( String[] array)_
 Trim the elements of the given String array, calling {@code String.trim()} on each of them.
 ```java
 /**
@@ -204,7 +205,7 @@ public static String[] trimArrayElements( String[] array) {
 }
 ```
 
-### _trimWhitespace(String str)_
+### 9. _trimWhitespace(String str)_
 
 Trim leading and trailing whitespace from the given String.
 
@@ -250,7 +251,7 @@ public void testTrimWhitespace() {
 }
 ```
 
-### _trimAllWhitespace(String str)_
+### 10. _trimAllWhitespace(String str)_
 
 Trim all whitespace from the given String: leading, trailing, and in between characters.
 
@@ -292,7 +293,8 @@ public void testTrimAllWhitespace() {
 	assertEquals("abc", StringUtility.trimAllWhitespace(" a b  c "));
 }
 ```
-### _uppercaseFirstChar(String in)_
+## Alpha, Numeric and Case Related Methods
+### 11. _uppercaseFirstChar(String in)_
 Returns the input argument, but ensures the first character is capitalized (if possible).
 
 **Parameters:**in the string to uppercase the first character.
@@ -330,7 +332,7 @@ public void uppercaseFirstCharTest() {
 }
 ```
 
-### _.isAlphaSpace(CharSequence cs)_
+### 12. _isAlphaSpace(CharSequence cs)_
 
 
 Checks if the CharSequence contains only Unicode letters and space (' ').
@@ -369,7 +371,7 @@ public void testIsAlphaspace() {
 }
 ```
 
-### _isAlphanumericSpace(CharSequence cs)_
+### 13. _isAlphanumericSpace(CharSequence cs)_
 
 Checks if the CharSequence contains only Unicode letters, digits or space (' ').
 
@@ -407,7 +409,7 @@ public void testIsAlphanumericSpace() {
 }
 ```
 
-### _isNumeric(CharSequence cs)_
+### 14. _isNumeric(CharSequence cs)_
 
 Checks if the CharSequence contains only Unicode digits. A decimal point is not a Unicode digit and returns false.
 
@@ -454,7 +456,7 @@ public void testIsNumeric() {
 }
 ```
 
-### _isNumericSpace(CharSequence cs)_
+### 15. _isNumericSpace(CharSequence cs)_
 
 Checks if the CharSequence contains only Unicode digits or space (' '). A decimal point is not a Unicode digit and returns false.
 
@@ -496,7 +498,8 @@ public void testIsNumericSpace() {
 	assertFalse(StringUtility.isNumericSpace("hkHKHik*khbkuh"));
 }
 ```
-### _fromBufferedReader(BufferedReader bufferedReader)_
+## File Related String Utility Methods
+### 16. _fromBufferedReader(BufferedReader bufferedReader)_
 
 Converts a BufferedReader into a String.
 
@@ -522,7 +525,7 @@ public static String fromBufferedReader(BufferedReader bufferedReader) {
 	return sb.toString();
 }
 ```
-### _fromInputStream(InputStream inputStream)_
+### 17. _fromInputStream(InputStream inputStream)_
 
 Converts an InputStream into a String.
 
@@ -533,9 +536,10 @@ public static String fromInputStream(InputStream inputStream) {
 	return fromBufferedReader(bufferedReader);
 }
 ```
+## String Array related Utility Methods
 Note that this method internally made a call to fromBufferedReader(bufferedReader) method.
 
-### _arrayToMap(String[][] array)_
+### 18. _arrayToMap(String[][] array)_
 Converts a 2 dimensional array into a map where the first dimension is 2 cell String array containing key and value respectively. Any array with fewer than 2 elements is ignored.
 
 ```java
@@ -552,7 +556,7 @@ public static Map<String, String> arrayToMap(String[][] array) {
 	return map;
 }
 ```
-### _startsWith(String[] array, String startsWith)_
+### 19. _startsWith(String[] array, String startsWith)_
 Searches through a given String array and returns an element that starts with the supplied startsWith string. This method ignores the case. If no match can be found then an empty String is returned.
 
 ```java
@@ -567,7 +571,8 @@ public static String startsWith(String[] array, String startsWith) {
 	return "";
 }
 ```
-### _trimLeadingCharacter(String str, char leadingCharacter)_
+## Character related Utility Methods
+### 20. _trimLeadingCharacter(String str, char leadingCharacter)_
 rim all occurrences of the supplied leading character from the given String.
 ```java
 /**
@@ -603,7 +608,7 @@ public void testTrimLeadingCharacter() {
 	assertEquals("a b  c ", StringUtility.trimLeadingCharacter(" a b  c ", ' '));
 }
 ```
-### _trimTrailingCharacter(String str, char trailingCharacter)_
+### 21. _trimTrailingCharacter(String str, char trailingCharacter)_
 Trim all occurrences of the supplied trailing character from the given String.
 ```java
 /**
@@ -639,7 +644,8 @@ public void testTrimTrailingCharacter() {
 	assertEquals(" a b  c", StringUtility.trimTrailingCharacter(" a b  c ", ' '));
 }
 ```
-### _startsWithIgnoreCase( String str,  String prefix)_
+## Other Utility  Methods
+### 22. _startsWithIgnoreCase( String str,  String prefix)_
 Test if the given String starts with the specified prefix, ignoring upper/lower case.
 ```java
 /**
@@ -654,7 +660,7 @@ public static boolean startsWithIgnoreCase( String str,  String prefix) {
 			str.regionMatches(true, 0, prefix, 0, prefix.length()));
 }
 ```
-### _quote( String str)_
+### 23. _quote( String str)_
 Quote the given String with single quotes.
 ```java
 /**
@@ -668,7 +674,7 @@ public static String quote( String str) {
 	return (str != null ? "'" + str + "'" : null);
 }
 ```
-### _quoteIfString( Object obj)_
+### 24. _quoteIfString( Object obj)_
 Turn the given Object into a String with single quotes if it is a String; keeping the Object as-is else.
 ```java
 /**
@@ -684,7 +690,7 @@ public static Object quoteIfString( Object obj) {
 }
 
 ```
-### _mergeStringArrays(String array1[], String array2[])_
+### 25. _mergeStringArrays(String array1[], String array2[])_
 ```java
 /**
  * This String utility or util method can be used to merge 2 arrays of
@@ -730,7 +736,7 @@ PQR
 ```
 The java.lang.String class default implementation has startsWith and endsWith() methods which perform case sensitive comparison, Below are two functions, which can be used to do the same startsWith/endsWith check ignoring the case.
 
-### _endsWithIgnoreCase(String str, String suffix)_
+### 26. _endsWithIgnoreCase(String str, String suffix)_
 Check a String ends with another string ignoring the case.
 ```java
 /**
@@ -756,7 +762,7 @@ public static boolean endsWithIgnoreCase(String str, String suffix) {
 }
 
 ```
-### _startsWithIgnoreCase(String str, String prefix)_
+### 27. _startsWithIgnoreCase(String str, String prefix)_
 Check a String starts with another string ignoring the case.
 ```java
 /**
@@ -782,3 +788,4 @@ public static boolean startsWithIgnoreCase(String str, String prefix) {
     }
 }
 ```
+Do comment, if you know any other commonly used String Utility methods so that every can refer it.
