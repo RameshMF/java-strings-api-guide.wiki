@@ -4,8 +4,6 @@ There are many ways to count numbers of words such as split the String results S
 
 ## Java Program to Count Number of Words in Given String
 ```java
-package com.javaguides.strings.examples;
-
 /**
  * Java Program to Count Number of Words in Given String
  * @author javaguides.net
@@ -19,13 +17,13 @@ public class CountNumberOfWordsInString {
 	}
 
 	private static void method1() {
-		String str = "java developers guide";
+		final String str = "java developers guide";
 		String[] strArray = str.split(" ");
 		System.out.println("Number of words in a string = " + strArray.length);
 	}
 
 	private static void method2() {
-		String str = "java developers guide";
+		final String str = "java developers guide";
 		int count = 0;
 		for (String word : str.split(" ")) {
 			count++;
@@ -34,7 +32,7 @@ public class CountNumberOfWordsInString {
 	}
 
 	private static void method3() {
-		String str = "java developers guide";
+		final String str = "java developers guide";
 
 		int count = 1;
 
