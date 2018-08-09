@@ -4,7 +4,6 @@ In this program, please refer the comments , each line of code is explained via 
 
 ## Java Program to Count Number of Duplicate Words in Given String
 ```java
-
 import java.util.HashMap;
 
 import java.util.Map;
@@ -16,9 +15,9 @@ import java.util.Set;
  *
  */
 public class DuplicateWordsInString {
-	static void duplicateWords(String inputString) {
+	private static void duplicateWords(String inputString) {
 		// Splitting inputString into words
-		String[] words = inputString.split(" ");
+		final String[] words = inputString.split(" ");
 
 		// Creating one HashMap with words as key and their count as value
 		final Map<String, Integer> wordCount = new HashMap<String, Integer>();
@@ -41,7 +40,7 @@ public class DuplicateWordsInString {
 
 		// Extracting all keys of wordCount
 
-		Set<String> wordsInString = wordCount.keySet();
+		final Set<String> wordsInString = wordCount.keySet();
 
 		// Iterating through all words in wordCount
 
