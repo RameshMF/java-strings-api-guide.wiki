@@ -2,7 +2,7 @@ In this post, we will discuss many ways to count the number of occurrences of a 
 Let's write simple Java program to count the occurrences of each character in String.
 
 In this program, we will see three different methods to count the number of occurrences of a char in a String.
-All the three methods are generic simple you can pass string and ch as argument and method returns character count.
+All the three methods are generic, simply you can pass string and char as argument and method returns character count.
 
 1. Using simple for loop.
 2. using Java 8 using java 8 streams and lambdas(single line).
