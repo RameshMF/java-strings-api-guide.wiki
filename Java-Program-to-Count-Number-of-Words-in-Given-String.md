@@ -1,6 +1,6 @@
 In this post, we will see simple Java program to count number of words in given string.
 
-There are many ways to count numbers of words such split the String and find the length of the String Array etc.
+There are many ways to count numbers of words such as split the String results String Array and find we can find length of the String Array etc.
 
 ## Java Program to Count Number of Words in Given String
 ```java
