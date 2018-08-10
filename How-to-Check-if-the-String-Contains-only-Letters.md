@@ -10,8 +10,6 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
-import com.javaguides.strings.StringUtility;
-
 /**
  * Checks if the CharSequence contains only Unicode letters
  * @author javaguides.net
@@ -38,17 +36,17 @@ public class IsAlphaExample {
 	
 	@Test
 	public void testIsAlpha() {
-		assertFalse(StringUtility.isAlpha(null));
-		assertFalse(StringUtility.isAlpha(""));
-		assertFalse(StringUtility.isAlpha(" "));
-		assertTrue(StringUtility.isAlpha("a"));
-		assertTrue(StringUtility.isAlpha("A"));
-		assertTrue(StringUtility.isAlpha("kgKgKgKgkgkGkjkjlJlOKLgHdGdHgl"));
-		assertFalse(StringUtility.isAlpha("ham kso"));
-		assertFalse(StringUtility.isAlpha("1"));
-		assertFalse(StringUtility.isAlpha("hkHKHik6iUGHKJgU7tUJgKJGI87GIkug"));
-		assertFalse(StringUtility.isAlpha("_"));
-		assertFalse(StringUtility.isAlpha("hkHKHik*khbkuh"));
+		assertFalse(isAlpha(null));
+		assertFalse(isAlpha(""));
+		assertFalse(isAlpha(" "));
+		assertTrue(isAlpha("a"));
+		assertTrue(isAlpha("A"));
+		assertTrue(isAlpha("kgKgKgKgkgkGkjkjlJlOKLgHdGdHgl"));
+		assertFalse(isAlpha("ham kso"));
+		assertFalse(isAlpha("1"));
+		assertFalse(isAlpha("hkHKHik6iUGHKJgU7tUJgKJGI87GIkug"));
+		assertFalse(isAlpha("_"));
+		assertFalse(isAlpha("hkHKHik*khbkuh"));
 	}
 }
 ```
