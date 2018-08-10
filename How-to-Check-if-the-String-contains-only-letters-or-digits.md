@@ -1,9 +1,9 @@
 In this post, we will write a Java program to checks if the String contains only Unicode letters or digits.
 
-## Program explanation
+Program explanation
 
 * This program uses _Character.isLetterOrDigit(cs.charAt(i)_ method to check if the character is letter or digit.
-* _testIsAlphanumeric()_ JUnit test case for testing this program.
+* _testIsAlphanumeric()_ - JUnit test case for testing this program.
 
 ## Java program to checks if the String contains only Unicode letters or digits
 ```java
@@ -12,11 +12,10 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
-import com.javaguides.strings.StringUtility;
 
 /**
  * Program to Checks if the CharSequence contains only Unicode letters or digits
- * @author GS-1787
+ * @author javaguides.net
  *
  */
 public class IsAlphanumericExample {
@@ -40,17 +39,17 @@ public class IsAlphanumericExample {
 	
 	@Test
 	public void testIsAlphanumeric() {
-		assertFalse(StringUtility.isAlphanumeric(null));
-		assertFalse(StringUtility.isAlphanumeric(""));
-		assertFalse(StringUtility.isAlphanumeric(" "));
-		assertTrue(StringUtility.isAlphanumeric("a"));
-		assertTrue(StringUtility.isAlphanumeric("A"));
-		assertTrue(StringUtility.isAlphanumeric("kgKgKgKgkgkGkjkjlJlOKLgHdGdHgl"));
-		assertFalse(StringUtility.isAlphanumeric("ham kso"));
-		assertTrue(StringUtility.isAlphanumeric("1"));
-		assertTrue(StringUtility.isAlphanumeric("hkHKHik6iUGHKJgU7tUJgKJGI87GIkug"));
-		assertFalse(StringUtility.isAlphanumeric("_"));
-		assertFalse(StringUtility.isAlphanumeric("hkHKHik*khbkuh"));
+		assertFalse(isAlphanumeric(null));
+		assertFalse(isAlphanumeric(""));
+		assertFalse(isAlphanumeric(" "));
+		assertTrue(isAlphanumeric("a"));
+		assertTrue(isAlphanumeric("A"));
+		assertTrue(isAlphanumeric("kgKgKgKgkgkGkjkjlJlOKLgHdGdHgl"));
+		assertFalse(isAlphanumeric("ham kso"));
+		assertTrue(isAlphanumeric("1"));
+		assertTrue(isAlphanumeric("hkHKHik6iUGHKJgU7tUJgKJGI87GIkug"));
+		assertFalse(isAlphanumeric("_"));
+		assertFalse(isAlphanumeric("hkHKHik*khbkuh"));
 	}
 }
 ```
