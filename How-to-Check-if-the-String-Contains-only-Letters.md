@@ -4,6 +4,8 @@ Program explaination
 1. This program uses _Character.isLetter(cs.charAt(i)_ method to check if the character is letter or not.
 2. testIsAlpha() JUnit test case for testing this program.
 
+## How to Check if the String Contains only Letters
+
 ```java
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
