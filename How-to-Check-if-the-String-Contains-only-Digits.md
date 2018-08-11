@@ -5,6 +5,8 @@ In this post, we will write a Java program to checks if the String contains only
 This program uses Character.isDigit(cs.charAt(i) method to check if the character is digit or not.
 _testIsNumeric()_ - JUnit test case for testing this program.
 
+## How to Check if the String Contains only Digits
+
 ```java
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
