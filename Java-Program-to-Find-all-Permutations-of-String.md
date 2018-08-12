@@ -2,6 +2,7 @@ In this post, we will write a Java program to find all permutations of String.
 
 This program provides a easy recursive solution. let's write a program to print all permutations of a String in Java, for example if input is "xyz" then it should print "xyz", "yzx", "zxy", "xzy", "yxz", "zyx".
 
+## Java Program to Find all Permutations of String
 ```java
 import java.util.ArrayList;
 
