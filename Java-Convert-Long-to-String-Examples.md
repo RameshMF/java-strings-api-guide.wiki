@@ -20,7 +20,7 @@ Output:
 ```
 Convert using Long.toString(int) -> 100
 ```
-## 1. Convert using String.valueOf(long)
+## 2. Convert using String.valueOf(long)
 ```java
 // Convert using String.valueOf(int)
 long number = 100L;
@@ -31,7 +31,7 @@ Output:
 ```
 Convert using String.valueOf(int) -> 100
 ```
-## 1. Convert using new Long(long).toString()
+## 3. Convert using new Long(long).toString()
 ```java
 // Convert using new Integer(int).toString()
 long number = 100L;
@@ -43,7 +43,7 @@ Output:
 ```
 Convert using new Long(int).toString() -> 100
 ```
-## 1. Convert using String.format()
+## 4. Convert using String.format()
 ```java
 // Convert using String.format()
 long number = 100L;
@@ -54,7 +54,7 @@ Output:
 ```
 Convert using String.format() -> 100
 ```
-## 1. Convert using DecimalFormat
+## 5. Convert using DecimalFormat
 ```java
 // Convert using DecimalFormat
 long number1 = 12345L;
@@ -67,7 +67,7 @@ Output:
 ```
 Convert using DecimalFormat -> 12345
 ```
-## 1. Convert using StringBuffer
+## 6. Convert using StringBuffer
 ```java
 // Convert using StringBuffer Example
 long number = 100L;
@@ -80,7 +80,7 @@ Output:
 ```
 Convert using StringBuffer Example -> 100
 ```
-## 1. Convert using StringBuilder 
+## 7. Convert using StringBuilder 
 ```java
 // Convert using StringBuilder Example
 long number = 100L;
