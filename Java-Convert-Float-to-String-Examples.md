@@ -2,13 +2,13 @@ In this article, we will show you how to convert Java Float to String code examp
 
 In this article, we will show you 7 different ways we can do convert Java Float to String.
 
-1. Convert using Float.toString(float)
-1. Convert using String.valueOf(float)
-1. Convert using new Float(float).toString()
-1. Convert using String.format()
-1. Convert using DecimalFormat
-1. Convert using StringBuffer
-1. Convert using StringBuilder
+1. Convert using _Float.toString(float)_
+1. Convert using _String.valueOf(float)_
+1. Convert using _new Float(float).toString()_
+1. Convert using _String.format()_
+1. Convert using _DecimalFormat_
+1. Convert using _StringBuffer_
+1. Convert using _StringBuilder_
 
 Please refer the comments in program are self descriptive.
 
