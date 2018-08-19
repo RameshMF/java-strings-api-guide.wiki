@@ -2,10 +2,10 @@ In this article, we will show you how to convert Java Character to String code e
 
 In this example, we will demonstrate converting Character to String in 2 ways.
 
-Convert using String.valueOf(b)
-Convert using Character.toString(b)
+* Convert using _String.valueOf(b)_
+* Convert using _Character.toString(b)_
 
-Refer the comments in below program are self descriptive.
+Refer the comments in below program self-descriptive.
 
 ```java
 /**
