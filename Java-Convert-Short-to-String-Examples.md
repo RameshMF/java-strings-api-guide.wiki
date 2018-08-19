@@ -2,8 +2,8 @@ In this article, we will show you how to convert Java Boolean to String code exa
 
 In this example, we will demonstrate converting Boolean to String in 2 ways.
 
-1. Convert using String.valueOf(s)
-1. Convert using Short.toString(s)
+1. Convert using _String.valueOf(s)_
+1. Convert using _Short.toString(s)_
 
 ```java
 /**
