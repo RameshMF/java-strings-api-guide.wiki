@@ -2,10 +2,10 @@ In this article, we will show you how to convert Java String to Float code examp
 
 In this example, we will demonstrate converting String to Float in 4 ways.
 
-1. Convert using Float.parseFloat()
-1. Convert using Float.valueOf()
-1. Convert using new Float(String).floatValue()
-1. Convert using DecimalFormat
+1. Convert using _Float.parseFloat()_
+1. Convert using _Float.valueOf()_
+1. Convert using _new Float(String).floatValue()_
+1. Convert using _DecimalFormat_
 
 Please refer the comments in below program are self descriptive.
 ```java
