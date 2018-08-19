@@ -1,10 +1,10 @@
 In this article, we will show you how to convert Java String to Double code examples. There are different ways we can convert Java String to Double. This is common scenario to convert String to Double in java programming language.
 
 In this post, we will demonstrate converting String to Double in 4 ways.
-1. Convert using Double.parseDouble()
-1. Convert using Double.valueOf()
-1. Convert using new Double(String).doubleValue()
-1. Convert using DecimalFormat
+1. Convert using _Double.parseDouble()_
+1. Convert using _Double.valueOf()_
+1. Convert using _new Double(String).doubleValue()_
+1. Convert using _DecimalFormat_
 
 ## 1. Convert using Double.parseDouble()
 _Double.parseDouble()_ - Returns a new double initialized to the value represented by the specified String, as performed by the valueOf method of class Double.
