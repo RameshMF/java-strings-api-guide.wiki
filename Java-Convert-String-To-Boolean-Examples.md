@@ -2,9 +2,9 @@ In this article, we will show you how to convert Java String to Boolean code exa
 
 In this post, we will demonstrate converting String to Boolean in 3 ways.
 
-1. Convert using Boolean.parseBoolean()
-1. Convert using Boolean.valueOf()
-1. Convert using new Boolean(String).booleanValue()
+1. Convert using _Boolean.parseBoolean()_
+1. Convert using _Boolean.valueOf()_
+1. Convert using _new Boolean(String).booleanValue()_
 
 Please refer the comments in below program are self descriptive.
 
