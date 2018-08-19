@@ -2,13 +2,13 @@ In this article, we will show you how to convert Java Integer to String code exa
 
 In this article, we will show you 7 different ways we can do convert Java Double to String.
 
-1. Convert using Double.toString(double)
-1. Convert using String.valueOf(double)
-1. Convert using new Double(double).toString()
-1. Convert using String.format()
-1. Convert using DecimalFormat
-1. Convert using StringBuffer
-1. Convert using StringBuilder
+1. Convert using _Double.toString(double)_
+1. Convert using _String.valueOf(double)_
+1. Convert using _new Double(double).toString()_
+1. Convert using _String.format()_
+1. Convert using _DecimalFormat_
+1. Convert using _StringBuffer_
+1. Convert using _StringBuilder_
 
 ## 1. Convert using Double.toString(double)
 
