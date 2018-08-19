@@ -2,8 +2,8 @@ In this article, we will show you how to convert Java Byte to String code exampl
 
 In this example, we will demonstrate converting Byte to String in 2 ways.
 
-1. Convert using String.valueOf(b)
-1. Convert using Byte.toString(b)
+1. Convert using _String.valueOf(b)_
+1. Convert using _Byte.toString(b)_
 
 ```java
 /**
