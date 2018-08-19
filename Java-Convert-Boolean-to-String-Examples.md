@@ -1,8 +1,8 @@
 In this article, we will show you how to convert Java Boolean to String code examples. There are different ways we can convert Java Boolean to String.
 
 In this example, we will demonstrate converting Boolean to String in 2 ways.
-1. Convert using String.valueOf(b)
-1. Convert using Boolean.toString(b)
+1. Convert using _String.valueOf(b)_
+1. Convert using _Boolean.toString(b)_
 ```java
 /**
  * Class to Convert Double To String Example
