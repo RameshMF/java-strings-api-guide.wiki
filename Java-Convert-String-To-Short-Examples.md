@@ -2,10 +2,10 @@ In this article, we will show you how to convert Java String to Short code examp
 
 In this post, we will demonstrate converting String to Short in 4 ways.
 
-1. Convert using Short.parseShort()
-1. Convert using Short.valueOf()
-1. Convert using new Short(String).shortValue()
-1. Convert using DecimalFormat
+1. Convert using _Short.parseShort()_
+1. Convert using _Short.valueOf()_
+1. Convert using _new Short(String).shortValue()_
+1. Convert using _DecimalFormat_
 
 Refer the comments in below program are self descriptive.
 
