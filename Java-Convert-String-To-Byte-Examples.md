@@ -2,10 +2,10 @@ In this article, we will show you how to convert Java String to Byte code exampl
 
 In this post, we will demonstrate converting String to Byte in 4 ways.
 
-1. Convert using Byte.parseByte()
-1. Convert using Byte.valueOf()
-1. Convert using new new Byte(String).byteValue()
-1. Convert using DecimalFormat
+1. Convert using _Byte.parseByte()_
+1. Convert using _Byte.valueOf()_
+1. Convert using _new new Byte(String).byteValue()_
+1. Convert using _DecimalFormat_
 
 Refer the comments in below program are self descriptive.
 
