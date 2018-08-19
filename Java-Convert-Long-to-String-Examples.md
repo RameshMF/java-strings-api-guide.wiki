@@ -1,13 +1,13 @@
 In this article, we will show you how to convert Java Long to String code examples. Performing conversion from Long to String is a common scenario when programming with Java.
 
 In this article, we will show you 7 different ways we can do convert Java Long to String.
-1. Convert using Long.toString(long)
-1. Convert using String.valueOf(long)
-1. Convert using new Long(long).toString()
-1. Convert using String.format()
-1. Convert using DecimalFormat
-1. Convert using StringBuffer
-1. Convert using StringBuilder
+1. Convert using _Long.toString(long)_
+1. Convert using _String.valueOf(long)_
+1. Convert using _new Long(long).toString()_
+1. Convert using _String.format()_
+1. Convert using _DecimalFormat_
+1. Convert using _StringBuffer_
+1. Convert using _StringBuilder_
 
 ## 1. Convert using Long.toString(long)
 ```java
