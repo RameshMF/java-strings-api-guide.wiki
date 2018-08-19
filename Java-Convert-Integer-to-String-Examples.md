@@ -2,13 +2,13 @@ In this article, we will show you how to convert Java Integer to String code exa
 
 In this article, we will show you 7 different ways we can do convert Java Integer to String.
 
-1. Convert using Integer.toString(int)
-1. Convert using String.valueOf(int)
-1. Convert using new Integer(int).toString()
-1. Convert using String.format()
-1. Convert using DecimalFormat
-1. Convert using StringBuffer
-1. Convert using StringBuffer
+1. Convert using _Integer.toString(int)_
+1. Convert using _String.valueOf(int)_
+1. Convert using _new Integer(int).toString()_
+1. Convert using _String.format()_
+1. Convert using _DecimalFormat_
+1. Convert using _StringBuffer_
+1. Convert using _StringBuffer_
 
 ## 1. Convert using Integer.toString(int)
 
