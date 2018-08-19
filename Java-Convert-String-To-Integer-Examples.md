@@ -1,10 +1,10 @@
 In this article, we will show you how to convert Java String to Integer code examples. There are different ways we can convert Java String to Integer. This is common scenario to convert String to Integer in java programming language.
 
 In this post, we will demonstrate converting String to Integer in 4 ways.
-1. Convert using Integer.parseInt()
-1. Convert using Integer.valueOf()
-1. Convert using new Integer(String).intValue()
-1. Convert using DecimalFormat
+1. Convert using _Integer.parseInt()_
+1. Convert using _Integer.valueOf()_
+1. Convert using _new Integer(String).intValue()_
+1. Convert using _DecimalFormat_
 
 ## 1. Convert using Integer.parseInt()
 _Integer.parseInt()_ - Parses the string argument as a signed decimal integer.
