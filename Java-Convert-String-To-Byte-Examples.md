@@ -1,4 +1,4 @@
-In this article, we will show you how to convert Java String to Byte code examples. There are different ways we can convert Java String to Byte .
+In this article, we will show you how to convert Java String to wrapper class Byte or primitive type _byte_. There are different ways we can convert Java String to Byte .
 
 In this post, we will demonstrate converting String to Byte in 4 ways.
 
@@ -7,7 +7,9 @@ In this post, we will demonstrate converting String to Byte in 4 ways.
 1. Convert using _new new Byte(String).byteValue()_
 1. Convert using _DecimalFormat_
 
-Refer the comments in below program are self descriptive.
+## Java Convert String To Byte Example
+This program demonstrates how to convert Java String to wrapper class Byte or primitive type _byte_.
+Refer the comments in below program are self-descriptive.
 
 ```java
 import java.text.DecimalFormat;
