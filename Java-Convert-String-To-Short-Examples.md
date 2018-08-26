@@ -2,6 +2,7 @@ In this article, we will show you how to convert Java String to Short code examp
 
 In this post, we will demonstrate converting String to Short in 4 ways.
 
+## Java Convert String To Short Example
 1. Convert using _Short.parseShort()_
 1. Convert using _Short.valueOf()_
 1. Convert using _new Short(String).shortValue()_
