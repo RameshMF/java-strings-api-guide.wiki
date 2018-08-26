@@ -1,4 +1,6 @@
-In this article, we will show you how to convert Java String to Float code examples. There are different ways we can convert Java String to Float . This is common scenario to convert String to Float in java programming language.
+In this article, we will show you how to convert Java String to Float code examples. There are different ways we can convert Java String to Float. This is a common scenario to convert String to Float in java programming language.
+
+## Java Convert String To Float Example
 
 In this example, we will demonstrate converting String to Float in 4 ways.
 
